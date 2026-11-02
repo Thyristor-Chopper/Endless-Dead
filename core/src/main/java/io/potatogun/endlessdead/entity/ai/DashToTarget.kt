@@ -1,5 +1,6 @@
 package io.potatogun.endlessdead.entity.ai;
 
+import io.potatogun.endlessdead.EndlessDead;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.Movable;
 import io.potatogun.endlessdead.entity.Targetable;
@@ -25,6 +26,7 @@ class DashToTarget<T>(private val attacker: T, private val dashDamage: Int, priv
 	private var dashDirX = 0f;
 	private var dashDirY = 0f;
 	private val dashComponent = MoveComponent(attacker, dashSpeed);
+	private val game = EndlessDead.instance;
 
 	override fun update(delta: Float) {
 		val target: LivingEntity? = attacker.target;
@@ -38,6 +40,7 @@ class DashToTarget<T>(private val attacker: T, private val dashDamage: Int, priv
 			val distance = attacker.distanceTo(target);
 			if(distance < minDistance) {
 				state = State.PREPARING;
+				game.resources.sounds.getShared("predash").play();
 				stateTimer = 0.5f;
 
 				// 대기 상태에 들어가는 첫 프레임. 이때 플레이어를 조준해서 방향을 기억해둔다
@@ -55,6 +58,7 @@ class DashToTarget<T>(private val attacker: T, private val dashDamage: Int, priv
 			stateTimer -= delta;
 			if(stateTimer <= 0f) {
 				state = State.DASHING;
+				game.resources.sounds.getShared("dash").play();
 				stateTimer = 0.4f;
 			}
 		} else if(state == State.DASHING) {

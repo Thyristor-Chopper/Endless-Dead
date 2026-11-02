@@ -16,8 +16,10 @@ class SpeedPotion : Item("speed_potion", "Speed Potion", Item.Properties().rarit
 		if(user.selectedItem !== this) return false;
 		if(user !is Player) return false;
 		user.increaseSpeed(30f, 30f);
-		if(user === game.player)
+		if(user === game.player) {
 			user.world?.projector?.drawSubtitles("Speed up!");
+			game.resources.sounds.getShared("notify").play();
+		}
 		destroy();
 		return true;
 	}

@@ -23,6 +23,7 @@ import io.potatogun.endlessdead.item.Shotgun;
 import io.potatogun.endlessdead.item.TurretInstaller;
 import io.potatogun.endlessdead.spawner.Spawner;
 import io.potatogun.endlessdead.spawner.TriggermanSpawner;
+import io.potatogun.endlessdead.util.loadTexture;
 import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.collections.filter;
 import io.potatogun.gdxhelper.collections.randomOrNull;
@@ -33,11 +34,9 @@ import io.potatogun.gdxhelper.timer.RepeatingTimer;
 import io.potatogun.gdxhelper.timer.Timer;
 import io.potatogun.gdxhelper.timer.TimerManager;
 import io.potatogun.gdxhelper.util.TimerAttachable;
-import io.potatogun.gdxhelper.util.loadTexture;
 import io.potatogun.gdxhelper.util.max2;
 import io.potatogun.gdxhelper.util.min2;
 import io.potatogun.gdxhelper.util.rgb;
-import io.potatogun.gdxhelper.world.TimedWorld;
 import io.potatogun.gdxhelper.world.World;
 
 import kotlin.math.ceil;
@@ -47,7 +46,7 @@ import kotlin.random.Random;
 /**
  * 총잡이나 포탑 등이 메인 주인공인 월드
  */
-class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = null) : World(1920f, 1920f, SpatialGrid(256, 128f), font = EndlessDead.instance.resources.font), TimedWorld, TimerAttachable, SpecialWorld {
+class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = null) : World(1920f, 1920f, SpatialGrid(256, 128f), font = EndlessDead.instance.resources.font), TimerAttachable, SpecialWorld {
 	private val game = EndlessDead.instance;
 	// 등록된 스포너 목록
 	private val spawners = GdxArray<Spawner>(false, 2, ArraySuppliers.spawner);
@@ -66,9 +65,6 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 	private val voidSize = 128f;
 	// 타이머
 	private val timers = TimerManager();
-	// 이 월드의 시간
-	override var time = 0f
-		private set;
 	// 월드 내 상자 수
 	private val containerCount: Int;
 	// 무작위값 생성기
@@ -168,8 +164,6 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 	}
 
 	override fun update(delta: Float) {
-		time += delta;
-
 		timers.update(delta);
 
 		super.update(delta);

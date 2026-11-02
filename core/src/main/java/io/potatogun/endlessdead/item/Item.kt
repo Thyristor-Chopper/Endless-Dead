@@ -8,9 +8,8 @@ import com.badlogic.gdx.utils.IdentityMap;
 import com.badlogic.gdx.utils.ObjectSet;
 
 import io.potatogun.endlessdead.inventory.Inventory;
-import io.potatogun.gdxhelper.util.SharedTextureManager;
+import io.potatogun.gdxhelper.util.SharedResourceManager;
 import io.potatogun.gdxhelper.util.getGameInstance;
-import io.potatogun.gdxhelper.util.loadTexture;
 
 /**
  * 아이템 추상 클래스
@@ -104,7 +103,7 @@ abstract class Item @JvmOverloads constructor(id: String, val name: String, sett
 	/**
 	 * 아이템 텍스처 관리자
 	 */
-	class Textures private constructor(private val game: ApplicationListener) : SharedTextureManager() {
+	class Textures private constructor(private val game: ApplicationListener) : SharedResourceManager<Texture>("textures/item/") {
 		private val nonExistent = ObjectSet<String>(16);
 		val defaultTexture: Texture by lazy { getShared("default") };
 
@@ -113,7 +112,7 @@ abstract class Item @JvmOverloads constructor(id: String, val name: String, sett
 				throw IllegalStateException("item texture manger for this game instance has already been created");
 			instances.put(game, this);
 
-			register("default", "item/default.bmp");
+			register("default", "default.bmp");
 		}
 
 		/**
@@ -127,8 +126,7 @@ abstract class Item @JvmOverloads constructor(id: String, val name: String, sett
 				return defaultTexture;
 			} else {
 				try {
-					val texture = loadTexture("item/${itemID}.bmp");
-					register(itemID, texture);
+					register(itemID, "${itemID}.bmp");
 					return getShared(itemID);
 				} catch(e: GdxRuntimeException) {
 					nonExistent.add(itemID);

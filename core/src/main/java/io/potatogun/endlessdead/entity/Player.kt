@@ -23,6 +23,7 @@ import io.potatogun.endlessdead.item.Item;
 import io.potatogun.endlessdead.item.Shootable;
 import io.potatogun.endlessdead.item.Usable;
 import io.potatogun.endlessdead.screen.ZombieWorldProjector;
+import io.potatogun.endlessdead.util.loadTexture;
 import io.potatogun.gdxhelper.InputListeners;
 import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.entity.Entity;
@@ -34,7 +35,6 @@ import io.potatogun.gdxhelper.timer.TimerManager;
 import io.potatogun.gdxhelper.util.Input;
 import io.potatogun.gdxhelper.util.InputListener;
 import io.potatogun.gdxhelper.util.isMobile as isMobilePlatform;
-import io.potatogun.gdxhelper.util.loadTexture;
 import io.potatogun.gdxhelper.util.takeIfInstance;
 import io.potatogun.gdxhelper.world.World;
 
@@ -290,8 +290,10 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 
 	private inline fun putItemToContainer(container: Container) {
 		selectedItem?.let {
-			if(this === game.player)
+			if(this === game.player) {
 				level?.projector?.drawSubtitles("Put ${it.name} into the container");
+				game.resources.sounds.getShared("put").play();
+			}
 			container.putItem(it, true);
 		} ?: run {
 			if(this === game.player)
@@ -307,8 +309,10 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 				level?.projector?.drawSubtitles("Failed to take the item in the container", Color.SALMON);
 		} else {
 			selectItem(item);
-			if(this === game.player)
+			if(this === game.player) {
 				level?.projector?.drawSubtitles("Took ${item.name} from the container");
+				game.resources.sounds.getShared("open").play();
+			}
 			if(!isPlayerItem)
 				statistics.openedContainerCount++;
 		}
@@ -334,6 +338,8 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 
 		if(victim is Zombie)
 			statistics.killedZombieCount++;
+
+		game.resources.sounds.getShared("kill").play();
 	}
 
 	override fun onAttack(victim: LivingEntity) {

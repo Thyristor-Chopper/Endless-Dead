@@ -1,6 +1,7 @@
 package io.potatogun.endlessdead;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 
 import io.potatogun.endlessdead.entity.Player;
 import io.potatogun.endlessdead.item.Item;
@@ -11,6 +12,7 @@ import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.screen.WorldProjector;
 import io.potatogun.gdxhelper.util.getGameInstance;
 import io.potatogun.gdxhelper.util.isMobile;
+import io.potatogun.gdxhelper.util.loadMusic;
 import io.potatogun.gdxhelper.world.World;
 
 /**
@@ -38,6 +40,8 @@ class EndlessDead : Game() {
 		private set;
 	@get:JvmSynthetic internal lateinit var worldProjector: WorldProjector  // create에서 초기화 후 바뀌지 않음
 		private set;
+	// 배경음악. 한 번 할당 이후 바뀌지 않음.
+	private lateinit var music: Music;
 
 	// 게임 시작 시 한 번 호출되는 메쏘드
 	override fun create() {
@@ -46,6 +50,25 @@ class EndlessDead : Game() {
 		resources = Resources();
 		titleScreen = Title();
 		worldProjector = ZombieWorldProjector();
+
+		music = loadMusic("sounds/music.wav").apply {
+			setLooping(true);
+			volume = 0.35f;
+		};
+		gameManager.attachStateObserver {
+			when {
+				gameManager.isPlaying -> {
+					music.play();
+				}
+				gameManager.isPaused -> {
+					music.pause();
+				}
+				else -> {
+					music.stop();
+					resources.sounds.getShared("gameover").play();
+				}
+			}
+		};
 
 		if(isMobile) {
 			val width = Window.realWidth.toFloat();
@@ -105,6 +128,7 @@ class EndlessDead : Game() {
 		worldProjector.dispose();
 		player?.dispose();
 		resources.dispose();
+		music.dispose();
 	}
 
 	companion object {

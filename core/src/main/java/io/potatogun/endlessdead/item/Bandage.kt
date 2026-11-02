@@ -18,13 +18,17 @@ class Bandage : Item("bandage", "Bandage"), Usable {
 		if(user.selectedItem !== this) return false;
 		if(user !is LivingEntity) return false;
 		if(user.health >= user.maxHealth) {
-			if(user === game.player)
+			if(user === game.player) {
 				user.world?.projector?.drawSubtitles("Can't heal anymore", Color.SALMON);
+				game.resources.sounds.getShared("error").play();
+			}
 			return false;
 		}
 		user.heal(10);
-		if(user === game.player)
+		if(user === game.player) {
 			user.world?.projector?.drawSubtitles("Healed 10 HP");
+			game.resources.sounds.getShared("notify").play();
+		}
 		destroy();
 		return true;
 	}

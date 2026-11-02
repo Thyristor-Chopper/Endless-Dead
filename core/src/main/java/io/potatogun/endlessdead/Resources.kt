@@ -1,12 +1,14 @@
 package io.potatogun.endlessdead;
 
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Disposable;
 
-import io.potatogun.gdxhelper.util.SharedTextureManager;
+import io.potatogun.gdxhelper.util.SharedResourceManager;
 import io.potatogun.gdxhelper.widget.Button;
 import io.potatogun.gdxhelper.widget.ProgressBar;
 
@@ -21,7 +23,7 @@ class Resources internal constructor() : Disposable {
 	/**
 	 * 게임의 공유 텍스처 모음
 	 */
-	@JvmField val textures = object : SharedTextureManager() {
+	@JvmField val textures = object : SharedResourceManager<Texture>("textures/") {
 		init {
 			register("attacking_zombie", "entity/zombie_attacking.bmp");
 			register("building", "entity/container/building.bmp");
@@ -55,6 +57,24 @@ class Resources internal constructor() : Disposable {
 			register("joystick_background", "widget/joystick_background.bmp");
 			register("joystick_knob", "widget/joystick_knob.bmp");
 			register("joystick_knob_secondary", "widget/joystick_knob_secondary.bmp");
+		}
+	};
+	/**
+	 * 게임의 공유 효과음 모음
+	 */
+	@JvmField val sounds = object : SharedResourceManager<Sound>("sounds/") {
+		init {
+			register("destroyed", "destroyed.wav");
+			register("open", "open.wav");
+			register("put", "put.wav");
+			register("warp", "warp.wav");
+			register("kill", "kill.wav");
+			register("shoot", "shoot.wav");
+			register("error", "error.wav");
+			register("notify", "notify.wav");
+			register("gameover", "gameover.wav");
+			register("predash", "predash.wav");
+			register("dash", "dash.wav");
 		}
 	};
 	/**
@@ -99,6 +119,7 @@ class Resources internal constructor() : Disposable {
 
 	override fun dispose() {
 		textures.dispose();
+		sounds.dispose();
 		font.dispose();
 	}
 }

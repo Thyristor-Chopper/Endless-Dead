@@ -24,13 +24,16 @@ class TimeStopper : Item("time_stopper", "Ultra Stopwatch", Item.Properties().ra
 		if(world == null) return false;
 		if(world !is Freezable || world !is TimerAttachable) {
 			world.projector?.drawSubtitles("Can't use this item here", Color.SALMON);
+			game.resources.sounds.getShared("error").play();
 			return false;
 		}
 		if(world.isFrozen) {
 			world.projector?.drawSubtitles("Time is already stopped", Color.SALMON);
+			game.resources.sounds.getShared("error").play();
 			return false;
 		}
 		world.projector?.drawSubtitles("Time stop!");
+		game.resources.sounds.getShared("notify").play();
 		world.freeze();
 		world.attachTimer(Timer(3f) {
 			world.unfreeze();

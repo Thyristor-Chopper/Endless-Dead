@@ -16,6 +16,8 @@ import io.potatogun.gdxhelper.world.World;
  * @param destination 이동 대상 월드
  */
 class Portal(world: World, x: Float = 0f, y: Float = 0f, private val destination: World) : Entity(world, "Warp Portal", x, y, 80f, 80f, EndlessDead.instance.resources.textures.getShared("portal")) {
+	private val game = EndlessDead.instance;
+
 	init {
 		rotateToRandom();
 	}
@@ -25,11 +27,13 @@ class Portal(world: World, x: Float = 0f, y: Float = 0f, private val destination
 
 		rotateBy(90f * delta);
 
-		val player = EndlessDead.instance.player;
+		val player = game.player;
 		forEachNearby { entity ->
 			if(entity is LivingEntity && entity !is Bullet && entity !is Landmine && entity !is Turret && entity !is Summoner && collidesWith(entity)) {
-				if(entity === player)
+				if(entity === player) {
 					entity.world?.projector?.loadWorld(destination);
+					game.resources.sounds.getShared("warp").play();
+				}
 				entity.world = destination;
 				entity.teleportToCenter();
 			}

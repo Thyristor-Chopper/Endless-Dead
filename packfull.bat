@@ -18,7 +18,7 @@ for /r %%i in (*.kt *.java *.gradle *.gradle.kts *.cmd *.sh *.bat *.gitmodules *
 	)
 )
 
-for /r %%i in (*.bmp *.dib *.rle *.pcx *.jpg *.tif *.gif *.png *.tga) do (
+for /r %%i in (*.bmp *.dib *.rle *.pcx *.jpg *.tif *.gif *.png *.tga *.wav *.ogg *.mp3) do (
 	echo %%i | find /i "\build\" > nul || (
 		echo Packing: %%i
 		echo ---- file: %%i ---->>src_packed.txt

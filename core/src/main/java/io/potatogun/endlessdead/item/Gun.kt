@@ -138,6 +138,8 @@ abstract class Gun(id: String, name: String, settings: Item.Properties) : Item(i
 
 			if(fireInterval > 0f)
 				remainingCooldown = fireInterval;
+
+			game.resources.sounds.getShared("shoot").play();
 		} else {
 			if(shooter === game.player && remainingCooldown <= 0f)  // 쿨타임 외 다른 이유로 발사 실패 시
 				world.projector?.drawSubtitles("Can't shoot now", color = Color.SALMON);
@@ -146,8 +148,10 @@ abstract class Gun(id: String, name: String, settings: Item.Properties) : Item(i
 
 		// ammo가 다 떨어진 총은 파괴
 		if(!infiniteBullets && bullets <= 0 && autoDestroy) {
-			if(shooter === game.player)
+			if(shooter === game.player) {
 				world.projector?.drawSubtitles("Gun destroyed; no more bullets left", color = Color.SALMON);
+				game.resources.sounds.getShared("destroyed").play();
+			}
 			destroy();
 		}
 
