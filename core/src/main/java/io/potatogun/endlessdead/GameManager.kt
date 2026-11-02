@@ -173,8 +173,10 @@ class GameManager(private val game: EndlessDead) : Updatable {
 
 	override fun update(delta: Float) {
 		val player = game.player;
-		if(state == GameState.PLAYING && player != null && !player.isAlive)
+		if(state == GameState.PLAYING && player != null && !player.isAlive) {
 			setGameOver();
+			game.resources.sounds.getShared("gameover").play();
+		}
 	}
 
 	/**

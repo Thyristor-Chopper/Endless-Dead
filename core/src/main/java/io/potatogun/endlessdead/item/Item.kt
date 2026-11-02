@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.IdentityMap;
 import com.badlogic.gdx.utils.ObjectSet;
 
 import io.potatogun.endlessdead.inventory.Inventory;
+import io.potatogun.endlessdead.util.loadTexture;
 import io.potatogun.gdxhelper.util.SharedResourceManager;
 import io.potatogun.gdxhelper.util.getGameInstance;
 
@@ -126,7 +127,8 @@ abstract class Item @JvmOverloads constructor(id: String, val name: String, sett
 				return defaultTexture;
 			} else {
 				try {
-					register(itemID, "${itemID}.bmp");
+					val texture = loadTexture("item/${itemID}.bmp");
+					register(itemID, texture);
 					return getShared(itemID);
 				} catch(e: GdxRuntimeException) {
 					nonExistent.add(itemID);

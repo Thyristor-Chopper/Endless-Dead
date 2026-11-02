@@ -50,6 +50,7 @@ class LandminePlacer : Item("landmine_placer", "Landmine Placer", Item.Propertie
 		val targetY = sin(radians) * distance + user.y;
 
 		world.entities.add(Landmine(world, targetX, targetY, user, landmineDamage, landmineHealth));
+		game.resources.sounds.getShared("shoot").play();
 		remainingUses--;
 		if(remainingUses <= 0) {
 			if(user === game.player) {

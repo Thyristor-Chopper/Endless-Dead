@@ -15,6 +15,8 @@ import io.potatogun.gdxhelper.util.isMobile;
 import io.potatogun.gdxhelper.util.loadMusic;
 import io.potatogun.gdxhelper.world.World;
 
+import java.util.regex.Pattern;
+
 /**
  * 좀비 파밍 게임의 메인 본체
  */
@@ -51,24 +53,21 @@ class EndlessDead : Game() {
 		titleScreen = Title();
 		worldProjector = ZombieWorldProjector();
 
-		music = loadMusic("sounds/music.wav").apply {
-			setLooping(true);
-			volume = 0.35f;
-		};
-		gameManager.attachStateObserver {
-			when {
-				gameManager.isPlaying -> {
-					music.play();
+		val defaultMusic = "jetboy";
+		val musicName = System.getProperty("zombie.backgroundMusic", defaultMusic).let { if(Pattern.matches("^[\\w]+$", it)) it else defaultMusic };
+		if(musicName != "none") {
+			music = loadMusic("music/${musicName}.wav").apply {
+				setLooping(true);
+				volume = 0.25f;
+			};
+			gameManager.attachStateObserver {
+				when {
+					gameManager.isPlaying -> music.play();
+					gameManager.isPaused -> music.pause();
+					else -> music.stop();
 				}
-				gameManager.isPaused -> {
-					music.pause();
-				}
-				else -> {
-					music.stop();
-					resources.sounds.getShared("gameover").play();
-				}
-			}
-		};
+			};
+		}
 
 		if(isMobile) {
 			val width = Window.realWidth.toFloat();
@@ -128,7 +127,8 @@ class EndlessDead : Game() {
 		worldProjector.dispose();
 		player?.dispose();
 		resources.dispose();
-		music.dispose();
+		if(::music.isInitialized)
+			music.dispose();
 	}
 
 	companion object {

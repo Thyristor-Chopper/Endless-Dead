@@ -29,7 +29,7 @@ import kotlin.random.Random;
  * @param x	 개체의 X 위치
  * @param y	 개체의 Y 위치
  */
-class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Triggerman Summoner", x, y, 26f, 32f, 8000, EndlessDead.instance.resources.textures.getShared("triggerman_summoner"), interval = 5f), InventoryHolder, DamageListener, KillScorable {
+class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Triggerman Summoner", x, y, 72f, 85f, 8000, EndlessDead.instance.resources.textures.getShared("triggerman_summoner"), interval = 5f), InventoryHolder, DamageListener, KillScorable {
 	private val game = EndlessDead.instance;
 	override val damageInvincibilityDuration = 0.15f;
 	override val inventory = LinearInventory();
@@ -42,7 +42,7 @@ class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Tr
 	override val killScore = 10000;
 
 	init {
-		setOriginOffsetY(-3f);
+		setOriginOffsetY(-9f);
 
 		// 30초마다 300 피 회복
 		timers.register(RepeatingTimer(30f) {
@@ -70,8 +70,8 @@ class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Tr
 		val world = level;
 		if(world == null) return;
 
-		val rad = toRadians(getRotationAngle().toDouble() + 90.0 + Random.nextInt(30).toDouble() - 15.0).toFloat();
-		val distance = 32f;
+		val rad = toRadians(getRotationAngle().toDouble() + 90.0 + Random.nextInt(10).toDouble() - 5.0).toFloat();
+		val distance = 52f;
 		val triggerman = Triggerman(world, x + distance * cos(rad), y + distance * sin(rad));  // 소환기가 있는 위치에 생성. 소환기 텍스처에 구멍이 있고 거기서 총잡이가 월드로 나온다는 컨셉이다.
 		world.entities.add(triggerman);
 	}

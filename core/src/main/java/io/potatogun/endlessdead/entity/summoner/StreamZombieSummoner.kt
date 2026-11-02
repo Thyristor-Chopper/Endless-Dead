@@ -21,7 +21,7 @@ import kotlin.random.Random;
  * @param x	 개체의 X 위치
  * @param y	 개체의 Y 위치
  */
-class StreamZombieSummoner(world: World, x: Float, y: Float) : Summoner(world, "Stream Zombie Summoner", x, y, 26f, 32f, 100, EndlessDead.instance.resources.textures.getShared("stream_zombie_summoner"), interval = 0.5f), KillScorable {
+class StreamZombieSummoner(world: World, x: Float, y: Float) : Summoner(world, "Stream Zombie Summoner", x, y, 26f, 34f, 100, EndlessDead.instance.resources.textures.getShared("stream_zombie_summoner"), interval = 0.5f), KillScorable {
 	private val game = EndlessDead.instance;
 	private val maxDistanceToPlayer = 456f;
 	override val damageInvincibilityDuration = 0.15f;
@@ -33,7 +33,7 @@ class StreamZombieSummoner(world: World, x: Float, y: Float) : Summoner(world, "
 	override val killScore = 100;
 
 	init {
-		setOriginOffsetY(-3f);
+		setOriginOffsetY(-4f);
 	}
 
 	override fun update(delta: Float) {
@@ -50,7 +50,7 @@ class StreamZombieSummoner(world: World, x: Float, y: Float) : Summoner(world, "
 		val world = level;
 		if(world == null) return;
 		val rad = toRadians(getRotationAngle().toDouble() + 90.0 + Random.nextInt(30).toDouble() - 15.0).toFloat();
-		val distance = 24f;
+		val distance = 26f;
 		val zombie = WeakZombie(world, x + distance * cos(rad), y + distance * sin(rad));  // 소환기가 있는 위치에 생성. 소환기 텍스처에 구멍이 있고 거기서 좀비가 월드로 나온다는 컨셉이다.
 		world.entities.add(zombie);
 	}
