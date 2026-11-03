@@ -53,7 +53,7 @@ class EndlessDead : Game() {
 		titleScreen = Title();
 		worldProjector = ZombieWorldProjector();
 
-		val defaultMusic = "jetboy";
+		val defaultMusic = "none";  // "jetboy";
 		val musicName = System.getProperty("zombie.backgroundMusic", defaultMusic).let { if(Pattern.matches("^[\\w]+$", it)) it else defaultMusic };
 		if(musicName != "none") {
 			music = loadMusic("music/${musicName}.wav").apply {
