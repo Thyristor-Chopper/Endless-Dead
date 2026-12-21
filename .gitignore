@@ -5,13 +5,7 @@ build/
 core/.idea/
 core/build/
 core/src/.idea/
-core/src/main/resources/music/soft.wav
-core/src/main/resources/music/stereo.wav
-core/src/main/resources/music/dashpuff.wav
 core/src/main/resources/music/coketown.wav
-core/src/main/resources/music/beyourself.wav
-core/src/main/resources/music/puzzlelife.wav
-core/src/main/resources/music/recollections.wav
 desktop/.lwjgl/
 desktop/build/
 desktop/*.log
