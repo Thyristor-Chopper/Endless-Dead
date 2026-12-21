@@ -4,8 +4,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.dokka.gradle.DokkaExtension
 
 plugins {
-	kotlin("jvm") version "2.4.20" apply false
-	id("org.jetbrains.kotlin.android") version "2.4.20" apply false
+	kotlin("jvm") version "2.5.0" apply false
+	id("org.jetbrains.kotlin.android") version "2.5.0" apply false
 	id("org.jetbrains.dokka-javadoc") version "2.2.0" apply false
 }
 
@@ -47,6 +47,7 @@ subprojects {
 		compilerOptions {
 			// Windows XP 호환성
 			jvmTarget.set(JvmTarget.JVM_1_8)
+			freeCompilerArgs.add("-Xallow-pre-17-runtime-jdk")
 
 			// 최적화
 			//   -Xlambdas=indy: 코틀린 람다 함수를 invoke 메쏘드가 있는 별도 클래스를 만드는 대신 'invoke dynamic'를 사용한다. 디컴파일해서 비교했을 때 '메쏘드명$lambda$순번' static method을 만든다.
