@@ -18,7 +18,19 @@ for /r %%i in (*.kt *.java *.gradle *.gradle.kts *.cmd *.sh *.bat *.gitmodules *
 	)
 )
 
-for /r %%i in (*.bmp *.dib *.rle *.pcx *.jpg *.tif *.gif *.png *.tga *.wav *.ogg *.mp3) do (
+for /r %%i in (*.bmp *.dib *.rle *.pcx *.jpg *.tif *.gif *.tga *.png) do (
+	echo %%i | find /i "\build\" > nul || (
+		echo Packing: %%i
+		echo ---- file: %%i ---->>src_packed.txt
+		echo(>>src_packed.txt
+		xxd -l 4608 "%%i">>src_packed.txt
+		echo(>>src_packed.txt
+		echo(>>src_packed.txt
+		echo(>>src_packed.txt
+	)
+)
+
+for /r %%i in (*.wav *.ogg *.mp3) do (
 	echo %%i | find /i "\build\" > nul || (
 		echo Packing: %%i
 		echo ---- file: %%i ---->>src_packed.txt
