@@ -58,7 +58,7 @@ class EndlessDead : Game() {
 		if(musicName != "none") {
 			music = loadMusic("music/${musicName}.wav").apply {
 				setLooping(true);
-				volume = 0.25f;
+				volume = 0.5f;
 			};
 			gameManager.attachStateObserver {
 				when {
