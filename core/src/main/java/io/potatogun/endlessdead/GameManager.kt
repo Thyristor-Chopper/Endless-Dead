@@ -122,6 +122,8 @@ class GameManager(private val game: EndlessDead) : Updatable {
 		if(game.getScreen() !== game.worldProjector)
 			game.setScreen(game.worldProjector);
 		game.worldProjector.loadWorld(world, disposePrevious = true);
+
+		game.resources.sounds.getShared("newgame").play();
 	}
 
 	/**
@@ -129,6 +131,7 @@ class GameManager(private val game: EndlessDead) : Updatable {
 	 */
 	fun setGameOver() {
 		state = GameState.GAME_OVER;
+		game.resources.sounds.getShared("gameover").play();
 	}
 
 	/**
@@ -173,10 +176,8 @@ class GameManager(private val game: EndlessDead) : Updatable {
 
 	override fun update(delta: Float) {
 		val player = game.player;
-		if(state == GameState.PLAYING && player != null && !player.isAlive) {
+		if(state == GameState.PLAYING && player != null && !player.isAlive)
 			setGameOver();
-			game.resources.sounds.getShared("gameover").play();
-		}
 	}
 
 	/**

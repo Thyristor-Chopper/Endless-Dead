@@ -75,6 +75,8 @@ class Resources internal constructor() : Disposable {
 			register("gameover", "gameover.wav");
 			register("predash", "predash.wav");
 			register("dash", "dash.wav");
+			register("newgame", "newgame.wav");
+			register("win", "win.wav");
 		}
 	};
 	/**
