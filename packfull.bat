@@ -44,6 +44,12 @@ for /r %%i in (*.wav *.ogg *.mp3) do (
 	)
 )
 
+echo Adding commit history...
+echo ---- Git commit history ---->>src_packed.txt
+echo(>>src_packed.txt
+git --no-pager log --reverse --pretty=format:"[%%ad] [%%cn] %%h: %%s" --date=format:"%%Y-%%m-%%d %%H:%%M:%%S">>src_packed.txt
+echo(>>src_packed.txt
+
 echo(
 echo Saved to src_packed.txt.
 pause
