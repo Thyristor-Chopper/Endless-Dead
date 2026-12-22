@@ -76,7 +76,9 @@ class Resources internal constructor() : Disposable {
 			register("predash", "predash.wav");
 			register("dash", "dash.wav");
 			register("newgame", "newgame.wav");
-			register("win", "win.wav");
+			register("highscore", "highscore.wav");
+			register("buttonup", "buttonup.wav");
+			register("buttondown", "buttondown.wav");
 		}
 	};
 	/**
@@ -108,8 +110,10 @@ class Resources internal constructor() : Disposable {
 		val buttonHover = NinePatch(textures.getShared("button_hover"), 8, 8, 4, 5);
 		val buttonPressed = NinePatch(textures.getShared("button_pressed"), 8, 8, 4, 5);
 		val buttonDisabled = NinePatch(textures.getShared("button_disabled"), 8, 8, 4, 5);
-		button = Button.Skin(NinePatch(textures.getShared("button"), 8, 8, 4, 5), buttonHover, buttonPressed, buttonDisabled, Color.WHITE, Color.WHITE, Color.WHITE, Color.LIGHT_GRAY, font);  // 어차피 게임 실행 시 단추가 나오므로 굳이 lazy로 할 필요 없음
-		primaryButton = Button.Skin(NinePatch(textures.getShared("button_primary"), 8, 8, 4, 5), buttonHover, buttonPressed, buttonDisabled, Color.WHITE, Color.WHITE, Color.WHITE, Color.LIGHT_GRAY, font);
+		val buttonPressSound = sounds.getShared("buttondown");
+		val buttonReleaseSound = sounds.getShared("buttonup");
+		button = Button.Skin(NinePatch(textures.getShared("button"), 8, 8, 4, 5), buttonHover, buttonPressed, buttonDisabled, Color.WHITE, Color.WHITE, Color.WHITE, Color.LIGHT_GRAY, font, buttonPressSound, buttonReleaseSound);  // 어차피 게임 실행 시 단추가 나오므로 굳이 lazy로 할 필요 없음
+		primaryButton = Button.Skin(NinePatch(textures.getShared("button_primary"), 8, 8, 4, 5), buttonHover, buttonPressed, buttonDisabled, Color.WHITE, Color.WHITE, Color.WHITE, Color.LIGHT_GRAY, font, buttonPressSound, buttonReleaseSound);
 
 		val progressBar = NinePatch(textures.getShared("progress_bar"), 2, 2, 2, 2);
 		val progressFill = textures.getShared("progress_fill");
