@@ -17,7 +17,7 @@ class GameManager(private val game: EndlessDead) : Updatable {
 	/**
 	 * 라운드 숨김 여부
 	 */
-	private var hideRound = java.lang.Boolean.getBoolean("zombie.instantGame");
+	private var instantGame = java.lang.Boolean.getBoolean("zombie.instantGame");
 	/**
 	 * 게임의 현재 상태
 	 */
@@ -41,7 +41,7 @@ class GameManager(private val game: EndlessDead) : Updatable {
 	var round = 0
 		private set(value) {
 			field = value;
-			TitleBar.info = if(value > 0 && !hideRound) "Round $value" else null;
+			TitleBar.info = if(value > 0 && !instantGame) "Round $value" else null;
 		};
 	/**
 	 * 현재 게임이 진행 중인지의 여부
@@ -123,7 +123,8 @@ class GameManager(private val game: EndlessDead) : Updatable {
 			game.setScreen(game.worldProjector);
 		game.worldProjector.loadWorld(world, disposePrevious = true);
 
-		game.resources.sounds.getShared("newgame").play();
+		if(!instantGame)
+			game.resources.sounds.getShared("newgame").play();
 	}
 
 	/**

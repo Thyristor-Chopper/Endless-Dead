@@ -107,6 +107,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 	private val nextItemButton: Button?;
 	private val openContainerButton: Button?;
 	private val useButton: Button?;
+	private val instantGame = java.lang.Boolean.getBoolean("zombie.instantGame");
 
 	init {
 		// 단색용 텍스처 생성
@@ -147,7 +148,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			hide();
 		}.also { addOverlayWidget(it) };
 
-		if(java.lang.Boolean.getBoolean("zombie.instantGame")) {
+		if(instantGame) {
 			replayButton.disable();
 			titleButton.disable();
 		}
@@ -540,8 +541,9 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			Gdx.app.exit();
 
 		// R 키나 사이띄개를 누르면 다시 시작
-		if(Input.isKeyJustPressed(Input.R) || Input.isKeyJustPressed(Input.SPACE))
-			replay();
+		if(!instantGame)
+			if(Input.isKeyJustPressed(Input.R) || Input.isKeyJustPressed(Input.SPACE))
+				replay();
 	}
 
 	/**
@@ -634,7 +636,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 
 		if(!isMobile)
 			drawText(
-				text = "Press <Esc> to exit or press <R> or <Space> to continue",
+				text = if(instantGame) "Press <Esc> to quit" else "Press <Esc> to quit or press <R> or <Space> to replay",
 				x = 0f,
 				y = Window.height * 0.5f + 10f,
 				color = Color.WHITE,

@@ -8,6 +8,7 @@ import io.potatogun.endlessdead.EndlessDead;
 import io.potatogun.endlessdead.util.loadTexture;
 import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.screen.Screen;
+import io.potatogun.gdxhelper.util.Input;
 import io.potatogun.gdxhelper.util.InputListener;
 import io.potatogun.gdxhelper.util.isMobile as isMobilePlatform;
 import io.potatogun.gdxhelper.widget.Button;
@@ -46,7 +47,10 @@ class Title : Screen(font = EndlessDead.instance.resources.font) {
 	override fun onKeyDown(code: Int): Boolean {
 		var processed = super.onKeyDown(code);
 		if(!isMobile) {
-			game.gameManager.newGame();
+			if(code == Input.ESCAPE)
+				Gdx.app.exit();
+			else
+				game.gameManager.newGame();
 			processed = true;
 		}
 		return processed;
