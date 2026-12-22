@@ -129,11 +129,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		resumeButton = Button({ Window.width * 0.5f - 195f }, { 120f }, { 120f }, caption = "Resume", skin = resources.primaryButton) {
 			game.gameManager.resume();
 		}.apply { hide() }.also { addOverlayWidget(it) };
-		replayButton = Button({ Window.width * 0.5f - 195f }, { 120f }, { 120f }, caption = "Replay", skin = resources.primaryButton) {
-			clearSubtitles();
-			disposeParentWorld();
-			game.gameManager.newGame();
-		}.apply { hide() }.also { addOverlayWidget(it) };
+		replayButton = Button({ Window.width * 0.5f - 195f }, { 120f }, { 120f }, caption = "Replay", skin = resources.primaryButton, onClick = this::replay).apply { hide() }.also { addOverlayWidget(it) };
 		titleButton = Button({ Window.width * 0.5f - 60f }, { 120f }, { 120f }, caption = "Back to title", skin = resources.button) {
 			disposeParentWorld();
 			unloadWorld(dispose = true);
@@ -544,11 +540,8 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			Gdx.app.exit();
 
 		// R 키나 사이띄개를 누르면 다시 시작
-		if(Input.isKeyJustPressed(Input.R) || Input.isKeyJustPressed(Input.SPACE)) {
-			clearSubtitles();
-			disposeParentWorld();
-			game.gameManager.newGame();
-		}
+		if(Input.isKeyJustPressed(Input.R) || Input.isKeyJustPressed(Input.SPACE))
+			replay();
 	}
 
 	/**
@@ -563,6 +556,13 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			else if(game.gameManager.isPaused)
 				game.gameManager.resume();
 		}
+	}
+
+	// updateGameOver에서는 직접 대입되라고 인라인이고 replayButton 콜백에서는 일반 함수
+	private inline fun replay() {
+		clearSubtitles();
+		disposeParentWorld();
+		game.gameManager.newGame();
 	}
 
 	/**
