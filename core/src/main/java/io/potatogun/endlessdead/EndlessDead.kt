@@ -53,6 +53,8 @@ class EndlessDead : Game() {
 		titleScreen = Title();
 		worldProjector = ZombieWorldProjector();
 
+		// jetboy: 안드로이드 초기 AOSP 소스 내 포함된 게임 Jetboy의 배경음악
+		// hexic: Hexic Deluxe의 셋째 배경음악
 		val defaultMusic = "hexic";  // "jetboy";
 		val musicName = System.getProperty("zombie.backgroundMusic", defaultMusic).let { if(Pattern.matches("^[\\w]+$", it)) it else defaultMusic };
 		if(musicName != "none") {

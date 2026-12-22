@@ -5,7 +5,6 @@ build/
 core/.idea/
 core/build/
 core/src/.idea/
-core/src/main/resources/music/coketown.wav
 desktop/.lwjgl/
 desktop/build/
 desktop/*.log
