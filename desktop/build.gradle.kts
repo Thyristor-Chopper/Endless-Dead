@@ -28,7 +28,6 @@ dependencies {
 application {
 	mainClass.set("io.potatogun.endlessdead.desktop.DesktopLauncher")
 
-	// macOS에서 LWJGL3 실행 시 필요
 	applicationDefaultJvmArgs = listOf("-XX:+IgnoreUnrecognizedVMOptions", "-XstartOnFirstThread")
 }
 
