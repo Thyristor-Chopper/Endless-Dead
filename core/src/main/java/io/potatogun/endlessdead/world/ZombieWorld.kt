@@ -433,7 +433,7 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 	}
 
 	/**
-	 * 풀의 정보를 담는 비트필드 구조체
+	 * 풀의 정보를 담는 비트필드 구조체 (객체 생성 및 GC 오버헤드 방지책)
 	 */
 	@JvmInline private value class Grass(@JvmField val hash: Int) {
 		val x: Int  // 상위 16비트
