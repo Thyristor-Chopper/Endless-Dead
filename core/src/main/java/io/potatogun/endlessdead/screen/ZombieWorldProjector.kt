@@ -546,6 +546,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		// R 키나 사이띄개를 누르면 다시 시작
 		if(Input.isKeyJustPressed(Input.R) || Input.isKeyJustPressed(Input.SPACE)) {
 			clearSubtitles();
+			disposeParentWorld();
 			game.gameManager.newGame();
 		}
 	}
