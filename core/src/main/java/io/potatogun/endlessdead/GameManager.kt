@@ -133,7 +133,7 @@ class GameManager(private val game: EndlessDead) : Updatable {
 	fun setGameOver() {
 		state = GameState.GAME_OVER;
 		val player = game.player;
-		if(player != null && player.scoreManager.score >= 10000)
+		if(player != null && player.hasRevived && player.scoreManager.score >= 10000)
 			game.resources.sounds.getShared("highscore").play();
 		else
 			game.resources.sounds.getShared("gameover").play();
