@@ -122,7 +122,7 @@ abstract class LivingEntity @JvmOverloads constructor(world: World? = null, name
 
 		// 실제 피해가 무시됐으면 이후 처리는 건너뜀.
 		if(finalDamage <= 0)
-			return false;
+			return true;  // 의도적으로 true임
 
 		if(health == 0) {  // 사망 시
 			// 사망 이벤트 발생
