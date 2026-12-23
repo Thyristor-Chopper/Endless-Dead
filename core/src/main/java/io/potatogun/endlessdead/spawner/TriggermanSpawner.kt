@@ -13,10 +13,8 @@ import kotlin.random.Random;
  *
  * @property world 소속 월드
  */
-class TriggermanSpawner(world: World) : Spawner(world, 5f) {
+class TriggermanSpawner(world: World) : Spawner(world, 10f) {
 	override fun spawn() {
-		if(Random.nextInt(2) != 0) return;  // 50% 확률로 소환
-
 		val triggerman = Triggerman(world, 0f, 0f);
 		var loopCount = 0;
 		val target = triggerman.target;

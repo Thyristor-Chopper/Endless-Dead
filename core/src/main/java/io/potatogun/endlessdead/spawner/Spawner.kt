@@ -11,7 +11,7 @@ import io.potatogun.gdxhelper.world.World;
  * 일정한 간격으로 개체를 소환하는 (보이지 않는) 시스템적 객체
  *
  * @property world    속하는 월드
- * @param    interval 개체 소환 간격
+ * @param    interval 개체 소환 간격(초)
  */
 abstract class Spawner(@JvmField protected val world: World, interval: Float) : Updatable {
 	/**
