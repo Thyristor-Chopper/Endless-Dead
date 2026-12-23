@@ -31,7 +31,7 @@ import kotlin.random.Random;
  */
 class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Triggerman Summoner", x, y, 72f, 85f, 8000, EndlessDead.instance.resources.textures.getShared("triggerman_summoner"), interval = 5f), InventoryHolder, DamageListener, KillScorable {
 	private val game = EndlessDead.instance;
-	override val damageInvincibilityDuration = 0.2f;
+	override val damageInvincibilityDuration = 0.15f;
 	override val inventory = LinearInventory();
 	private val dropComponent = ItemDropComponent(this);
 	override val isActive: Boolean
