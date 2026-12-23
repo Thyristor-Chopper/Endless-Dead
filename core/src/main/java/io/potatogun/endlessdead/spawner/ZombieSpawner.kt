@@ -15,7 +15,7 @@ import kotlin.random.Random;
 /**
  * 일반 좀비 소환 시스템
  *
- * @property world 소속 월드
+ * @param world 소속 월드
  */
 class ZombieSpawner(world: World) : Spawner(world, 3f) {
 	private var zombiesPerSpawn = 1;
