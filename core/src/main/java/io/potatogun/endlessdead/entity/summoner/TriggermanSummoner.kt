@@ -40,6 +40,7 @@ class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Tr
 			return player != null && player.isIn(level);
 		};
 	override val killScore = 10000;
+	@get:JvmName("getID") val id: Int;
 
 	init {
 		setOriginOffsetY(-9f);
@@ -55,7 +56,8 @@ class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Tr
 		for(i in 1..(Random.nextInt(10) + 1))  // 1~10개의 포탑설치기
 			inventory.addItem(TurretInstaller());
 
-		team = "the_triggerman_army";
+		id = ++lastID;
+		team = "the_triggerman_army_${id}";
 	}
 
 	override fun update(delta: Float) {
@@ -75,7 +77,7 @@ class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Tr
 		  // 소환기가 있는 위치에 생성. 소환기 텍스처에 구멍이 있고 거기서 총잡이가 월드로 나온다는 컨셉이다.
 		val rad = toRadians(getRotationAngle().toDouble() + 90.0 + Random.nextInt(10).toDouble() - 5.0).toFloat();
 		val distance = 52f;
-		val triggerman = Triggerman(world, x + distance * cos(rad), y + distance * sin(rad)).apply { team = this@TriggermanSummoner.team };  // 총잡이 월드의 총잡이 서모너의 일반 총잡이와 다르게 소환기와 총잡이끼리 모두 같은 팀이라 총잡이끼리 내분 불가능
+		val triggerman = Triggerman(world, x + distance * cos(rad), y + distance * sin(rad)).apply { team = this@TriggermanSummoner.team };  // 총잡이 월드의 총잡이 서모너의 일반 총잡이와 다르게 이 소환기와 여기서 나온 총잡이끼리 모두 같은 팀이라 근원지가 같은 총잡이끼리 내분 불가능
 		world.entities.add(triggerman);
 	}
 
@@ -87,5 +89,9 @@ class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Tr
 	override fun dispose() {
 		super<Summoner>.dispose();
 		super<InventoryHolder>.dispose();
+	}
+
+	companion object {
+		@JvmStatic private var lastID = -1;
 	}
 }
