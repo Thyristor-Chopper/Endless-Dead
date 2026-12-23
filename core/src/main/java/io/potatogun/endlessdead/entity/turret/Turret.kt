@@ -28,6 +28,9 @@ abstract class Turret private constructor(world: World, name: String, x: Float, 
 	private val shooter = ShootTarget(this);
 	override val penetrationDamage = (health * 0.005f).toInt();  // 체력의 절반의 100분의 1
 	override val damageInvincibilityDuration = 0.05f;
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@get:JvmName("canTakeBodyDamage")
+	override val canTakeBodyDamage = false;
 
 	/**
 	 * 포탑을 생성한다.

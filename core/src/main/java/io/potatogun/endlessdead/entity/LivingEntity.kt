@@ -82,6 +82,12 @@ abstract class LivingEntity @JvmOverloads constructor(world: World? = null, name
 	 * 모든 살아있는 개체는 기본적으로 팀이 있으며 기본적으로 중립
 	 */
 	final override var team: String? = null;
+	/**
+	 * 몸빵자의 영향을 받는지의 여부
+	 */
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@get:JvmName("canTakeBodyDamage")
+	protected open val canTakeBodyDamage = true;
 
 	init {
 		if(health <= 0) throw IllegalArgumentException("invalid health");
@@ -216,10 +222,11 @@ abstract class LivingEntity @JvmOverloads constructor(world: World? = null, name
 			damagedIndicatorTimer -= delta;
 
 		// 몸 대미지 처리
-		forEachNearby { entity ->
-			if(entity is BodyDamagable && !isSameTeamWith(entity) && collidesWith(entity))
-				takeDamage(entity.bodyDamage, attacker = entity);
-		};
+		if(canTakeBodyDamage)
+			forEachNearby { entity ->
+				if(entity is BodyDamagable && !isSameTeamWith(entity) && collidesWith(entity))
+					takeDamage(entity.bodyDamage, attacker = entity);
+			};
 	}
 
 	// 대미지를 입은 경우 붉게 바꾸는 고급 hook이다.

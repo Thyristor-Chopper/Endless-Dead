@@ -23,6 +23,9 @@ import io.potatogun.gdxhelper.world.World;
  * @param interval 개체 소환 간격
  */
 abstract class Summoner @JvmOverloads constructor(world: World, name: String, x: Float, y: Float, width: Float, height: Float, health: Int, texture: Texture? = null, interval: Float) : LivingEntity(world, name, x, y, width, height, health, texture) {
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@get:JvmName("canTakeBodyDamage")
+	override val canTakeBodyDamage = false;
 	/**
 	 * 이 소환기에 대한 타이머
 	 *
