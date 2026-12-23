@@ -50,9 +50,9 @@ class TriggermanSummoner(world: World, x: Float, y: Float) : Summoner(world, "Tr
 		});
 
 		// 처치 시 보상
-		if(Random.nextInt(4) == 0)  // 25% 확률로 터보 스트림라이너
+		if(Random.nextInt(2) == 0)  // 50% 확률로 터보 스트림라이너
 			inventory.addItem(TurboStreamliner());
-		for(i in 1..(Random.nextInt(21) + 10))  // 10~30개의 포탑설치기
+		for(i in 1..(Random.nextInt(10) + 1))  // 1~10개의 포탑설치기
 			inventory.addItem(TurretInstaller());
 	}
 
