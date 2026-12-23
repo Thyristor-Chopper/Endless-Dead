@@ -25,7 +25,7 @@ for /r %%i in (*.bmp *.dib *.rle *.pcx *.jpg *.tif *.gif *.tga *.png) do (
 		echo(>>src_packed.txt
 		echo [binary file - %%~zi bytes]>>src_packed.txt
 		echo(>>src_packed.txt
-		xxd -l 4608 "%%i">>src_packed.txt
+		xxd -l 2048 "%%i">>src_packed.txt
 		echo(>>src_packed.txt
 		echo(>>src_packed.txt
 		echo(>>src_packed.txt
