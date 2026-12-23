@@ -93,7 +93,7 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 			val y = random.nextInt(intHeight).toFloat();
 			val rand = random.nextInt(100) + 1;
 			val isVault = rand <= 35;  // 35% 확률
-			val item: Item = generateLoot(isVault);  // 들어있을 아이템
+			val item = if(isVault) generateVaultLoot() else generateLoot();  // 들어있을 아이템
 			entities.add(when {
 				isVault		-> Vault(this, x, y, item)			// 35% 확률
 				rand >= 96	-> TrapChest(this, x, y, item)		// 5% 확률
@@ -140,18 +140,26 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 	/**
 	 * 상자에 들어갈 수 있는 아이템을 무작위로 생성한다.
 	 */
-	private fun generateLoot(allowRare: Boolean = false): Item {
+	private fun generateLoot(): Item {
 		val rand = random.nextInt(100) + 1;  // 1~100
 		return when {
 			rand <= 35	-> MachineGun()			// 35% 확률
 			rand <= 70	-> Shotgun()			// 35% 확률
 			rand <= 90	-> GrenadeLauncher()	// 20% 확률
-			else		-> {
-				if(allowRare && rand > 95)
-					TurretInstaller()			// 5% 확률
-				else
-					Bandage()					// 5%/10% 확률
-			}
+			else		-> Bandage()			// 10% 확률
+		};
+	}
+
+	/**
+	 * 금고에 들어갈 수 있는 아이템을 무작위로 생성한다.
+	 */
+	private inline fun generateVaultLoot(): Item {
+		val rand = random.nextInt(100) + 1;  // 1~100
+		return when {
+			rand <= 30	-> MachineGun()			// 30% 확률
+			rand <= 60	-> Shotgun()			// 30% 확률
+			rand <= 90	-> GrenadeLauncher()	// 30% 확률
+			else		-> TurretInstaller()	// 10% 확률
 		};
 	}
 
