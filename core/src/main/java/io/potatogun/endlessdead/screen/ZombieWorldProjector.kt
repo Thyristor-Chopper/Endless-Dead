@@ -294,7 +294,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			}
 		}
 
-		if(isProjecting)
+		if(isProjecting && game.gameManager.isPlaying)
 			if(Input.isKeyPressed(Input.CTRL))
 				when(code) {
 					Input.PLUS, Input.EQUALS, Input.NUMPAD_PLUS -> {  // equals는 숫자글쇠가 없는 자판 배려용
