@@ -140,8 +140,9 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 				};
 
 			if(!isMobile && !shootedByJoystick)
-				if(Input.isButtonJustPressed(Input.LEFT_MOUSE) || (it.allowContinuousUse && Input.isButtonPressed(Input.LEFT_MOUSE)))
-					useItem(it);
+				if(isInClickableRegion(Input.mouseX, Input.mouseY))
+					if(Input.isButtonJustPressed(Input.LEFT_MOUSE) || (it.allowContinuousUse && Input.isButtonPressed(Input.LEFT_MOUSE)))
+						useItem(it);
 		};
 
 		// 주변 아이템 줍기
@@ -157,11 +158,18 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 			level?.updateOffset();
 	}
 
+	private inline fun isInClickableRegion(mouseX: Int, mouseY: Int): Boolean {
+		return mouseX >= 72 || mouseY <= Window.intHeight - 30;
+	}
+
+	/*
+	// 모바일용, 조이스틱까지 제외하는 로직
 	private inline fun isInClickableRegion(mouseX: Float, mouseY: Float): Boolean {
 		if(!isMobile) return true;
 		val joystick = level?.projector?.takeIfInstance<ZombieWorldProjector>()?.joystick;
 		return !(mouseX < 128f && mouseY < 128f) && (joystick == null || (mouseX < joystick.x - 48f || mouseY > joystick.y + joystick.height + 48f));
 	}
+	*/
 
 	// 휠로 아이템 선택
 	override fun onScroll(amountX: Float, amountY: Float): Boolean {

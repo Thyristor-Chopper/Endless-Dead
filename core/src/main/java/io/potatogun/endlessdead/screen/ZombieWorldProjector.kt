@@ -103,8 +103,8 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 	private var joystickPointer = -1;
 	val shootJoystick: Touchpad?;
 	private var shootJoystickPointer = -1;
-	private val previousItemButton: Button?;
-	private val nextItemButton: Button?;
+	private val previousItemButton: Button;
+	private val nextItemButton: Button;
 	private val openContainerButton: Button?;
 	private val useButton: Button?;
 	private val instantGame = java.lang.Boolean.getBoolean("zombie.instantGame");
@@ -195,6 +195,18 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			}
 		};
 
+		val itemSwitcherCondition = BooleanSupplier { val player = game.player; game.gameManager.isPlaying && player != null && !player.inventory.isEmpty };
+		previousItemButton = Button(8f, 2f, 28f, 28f, caption = "<", skin = resources.button) {
+			game.player?.selectPreviousItem();
+		}.apply {
+			setVisibleCondition(itemSwitcherCondition);
+		}.also { addWidget(it) };
+		nextItemButton = Button(8f + 28f + 8f, 2f, 28f, 28f, caption = ">", skin = resources.button) {
+			game.player?.selectNextItem();
+		}.apply {
+			setVisibleCondition(itemSwitcherCondition);
+		}.also { addWidget(it) };
+
 		if(isMobile || java.lang.Boolean.getBoolean("zombie.forceTouchControls")) {
 			joystick = Touchpad(0f, Touchpad.TouchpadStyle().apply {
 				background = TextureRegionDrawable(resources.textures.getShared("joystick_background"));
@@ -206,17 +218,6 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			});
 			setJoystickBounds();
 
-			val itemSwitcherCondition = BooleanSupplier { val player = game.player; game.gameManager.isPlaying && player != null && !player.inventory.isEmpty };
-			previousItemButton = Button(8f, 2f, 28f, 28f, caption = "<", skin = resources.button) {
-				game.player?.selectPreviousItem();
-			}.apply {
-				setVisibleCondition(itemSwitcherCondition);
-			}.also { addWidget(it) };
-			nextItemButton = Button(8f + 28f + 8f, 2f, 28f, 28f, caption = ">", skin = resources.button) {
-				game.player?.selectNextItem();
-			}.apply {
-				setVisibleCondition(itemSwitcherCondition);
-			}.also { addWidget(it) };
 			openContainerButton = Button(8f, 72f, 72f, 32f, caption = "Open", skin = resources.button) {
 				game.player?.interactContainer();
 			}.apply {
@@ -233,8 +234,6 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			joystick = null;
 			shootJoystick = null;
 
-			previousItemButton = null;
-			nextItemButton = null;
 			openContainerButton = null;
 			useButton = null;
 		}
@@ -771,7 +770,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			// 현재 플레이어가 들고 있는 아이템
 			player.selectedItem?.let {
 				val rarity = it.rarity;
-				val leftMargin = if(previousItemButton != null && previousItemButton.isVisible) 72f else 0f;
+				val leftMargin = if(previousItemButton.isVisible) 72f else 0f;
 				batch.draw(it.texture, leftMargin + 8f, 4f, Item.sideLength, Item.sideLength);
 				drawText(
 					text = "${it.name} [${player.selectedItemIndex + 1}/${player.inventory.size}]",
