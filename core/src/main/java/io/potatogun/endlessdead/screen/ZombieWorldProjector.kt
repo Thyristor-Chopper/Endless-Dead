@@ -49,6 +49,8 @@ import io.potatogun.gdxhelper.world.World;
 
 import java.util.function.BooleanSupplier;
 
+import kotlin.math.round;
+
 /**
  * 게임 목적에 맞게 HUD와 체력 정보, 총 정보 등을 표시해주는 월드 뷰어.
  *   이쪽에는 우리 게임의 목적에 맞게 HP 미터기, 일시 정지 처리, 게임 오버 화면 등이 모두 구현되어 있다.
@@ -297,17 +299,19 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 				when(code) {
 					Input.PLUS, Input.EQUALS, Input.NUMPAD_PLUS -> {  // equals는 숫자글쇠가 없는 자판 배려용
 						val zoomLevel = this.zoomLevel;
-						if(zoomLevel < 3.0) {
-							this.zoomLevel = zoomLevel + 0.1;
-							drawSubtitles("Zoom level: ${((zoomLevel + 0.1) * 100).toInt()}%");
+						if(zoomLevel < 2.95f) {
+							val newLevel = zoomLevel + 0.1f;
+							this.zoomLevel = newLevel;
+							drawSubtitles("Zoom level: ${round(newLevel * 10).toInt() * 10}%");
 							return true;
 						}
 					}
 					Input.MINUS, Input.NUMPAD_MINUS -> {
 						val zoomLevel = this.zoomLevel;
-						if(zoomLevel > 0.35) {
-							this.zoomLevel = zoomLevel - 0.1;
-							drawSubtitles("Zoom level: ${((zoomLevel - 0.1) * 100).toInt()}%");
+						if(zoomLevel > 0.35f) {
+							val newLevel = zoomLevel - 0.1f;
+							this.zoomLevel = newLevel;
+							drawSubtitles("Zoom level: ${round(newLevel * 10).toInt() * 10}%");
 							return true;
 						}
 					}
