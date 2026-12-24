@@ -31,7 +31,6 @@ import io.potatogun.endlessdead.spawner.GiantZombieSpawner;
 import io.potatogun.endlessdead.spawner.Spawner;
 import io.potatogun.endlessdead.spawner.ZombieSpawner;
 import io.potatogun.endlessdead.util.loadTexture;
-import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.collections.filter;
 import io.potatogun.gdxhelper.collections.randomOrNull;
 import io.potatogun.gdxhelper.entity.isIn;
@@ -269,8 +268,8 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 
 	private inline fun drawTiles() {  // 원래는 drawBackground에 직접 작성했던 코드라 인라인이다.
 		// 화면 크기 캐시 (getter 오버헤드 감소)
-		val screenWidth = Window.width;
-		val screenHeight = Window.height;
+		val screenWidth = viewportWidth;
+		val screenHeight = viewportHeight;
 
 		// 현재 카메라 시작점이 속한 타일 인덱스
 		val startCol = floor((cameraX - screenWidth * 0.5f) / tileSize).toInt();
@@ -299,8 +298,8 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 
 	private inline fun drawGrass() {
 		// 화면 크기 캐시
-		val halfScreenWidth = Window.width * 0.5f;
-		val halfScreenHeight = Window.height * 0.5f;
+		val halfScreenWidth = viewportWidth * 0.5f;
+		val halfScreenHeight = viewportHeight * 0.5f;
 		// 카메라 위치 캐시
 		val offsetX = cameraX;
 		val offsetY = cameraY;
@@ -324,8 +323,8 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 
 	private inline fun drawTrees() {  // 원래는 drawBackground에 직접 작성했던 코드라 인라인이다.
 		// 화면 크기 캐시
-		val halfScreenWidth = Window.width * 0.5f;
-		val halfScreenHeight = Window.height * 0.5f;
+		val halfScreenWidth = viewportWidth * 0.5f;
+		val halfScreenHeight = viewportHeight * 0.5f;
 		// 카메라 위치 캐시
 		val offsetX = cameraX;
 		val offsetY = cameraY;
@@ -360,8 +359,8 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 	}
 
 	private inline fun drawVoid() {
-		val screenWidth = Window.width;
-		val screenHeight = Window.height;
+		val screenWidth = viewportWidth;
+		val screenHeight = viewportHeight;
 
 		val startCol = floor((cameraX - screenWidth * 0.5f) / voidSize).toInt();
 		val startRow = floor((cameraY - screenHeight * 0.5f) / voidSize).toInt();
@@ -382,8 +381,8 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 	}
 
 	private inline fun drawBorders() {
-		val screenWidth = Window.width;
-		val screenHeight = Window.height;
+		val screenWidth = viewportWidth;
+		val screenHeight = viewportHeight;
 
 		val startCol = max2(0, floor((cameraX - screenWidth * 0.5f) / borderSize).toInt());
 		val startRow = max2(0, floor((cameraY - screenHeight * 0.5f) / borderSize).toInt());

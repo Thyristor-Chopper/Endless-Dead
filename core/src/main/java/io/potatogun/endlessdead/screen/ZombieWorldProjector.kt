@@ -281,14 +281,37 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 	}
 
 	override fun onKeyDown(code: Int): Boolean {
-		if(code == Input.BACK) {
-			when {
-				game.gameManager.isPlaying	-> game.gameManager.pause();
-				game.gameManager.isPaused	-> game.gameManager.resume();
-				game.gameManager.isGameOver	-> game.gameManager.standBy();
+		when(code) {
+			Input.BACK -> {
+				when {
+					game.gameManager.isPlaying	-> game.gameManager.pause();
+					game.gameManager.isPaused	-> game.gameManager.resume();
+					game.gameManager.isGameOver	-> game.gameManager.standBy();
+				}
+				return true;
 			}
-			return true;
 		}
+
+		if(isProjecting)
+			if(Input.isKeyPressed(Input.CTRL))
+				when(code) {
+					Input.PLUS, Input.EQUALS, Input.NUMPAD_PLUS -> {  // equals는 숫자글쇠가 없는 자판 배려용
+						val zoomLevel = this.zoomLevel;
+						if(zoomLevel < 3.0) {
+							this.zoomLevel = zoomLevel + 0.1;
+							drawSubtitles("Zoom level: ${((zoomLevel + 0.1) * 100).toInt()}%");
+							return true;
+						}
+					}
+					Input.MINUS, Input.NUMPAD_MINUS -> {
+						val zoomLevel = this.zoomLevel;
+						if(zoomLevel > 0.35) {
+							this.zoomLevel = zoomLevel - 0.1;
+							drawSubtitles("Zoom level: ${((zoomLevel - 0.1) * 100).toInt()}%");
+							return true;
+						}
+					}
+				}
 
 		return false;
 	}
