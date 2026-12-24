@@ -24,7 +24,6 @@ import io.potatogun.endlessdead.item.TurretInstaller;
 import io.potatogun.endlessdead.spawner.Spawner;
 import io.potatogun.endlessdead.spawner.TriggermanSpawner;
 import io.potatogun.endlessdead.util.loadTexture;
-import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.collections.filter;
 import io.potatogun.gdxhelper.collections.randomOrNull;
 import io.potatogun.gdxhelper.entity.isIn;
@@ -181,8 +180,8 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 	}
 
 	override fun drawBackground() {
-		val screenWidth = Window.width;
-		val screenHeight = Window.height;
+		val screenWidth = viewportWidth;
+		val screenHeight = viewportHeight;
 
 		val startCol = floor((cameraX - screenWidth * 0.5f) / tileWidth).toInt();
 		val startRow = floor((cameraY - screenHeight * 0.5f) / tileHeight).toInt();
@@ -206,8 +205,8 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 	}
 
 	private inline fun drawVoid() {
-		val screenWidth = Window.width;
-		val screenHeight = Window.height;
+		val screenWidth = viewportWidth;
+		val screenHeight = viewportHeight;
 
 		val startCol = floor((cameraX - screenWidth * 0.5f) / voidSize).toInt();
 		val startRow = floor((cameraY - screenHeight * 0.5f) / voidSize).toInt();
@@ -228,8 +227,8 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 	}
 
 	private inline fun drawBorders() {
-		val screenWidth = Window.width;
-		val screenHeight = Window.height;
+		val screenWidth = viewportWidth;
+		val screenHeight = viewportHeight;
 
 		val startCol = max2(0, floor((cameraX - screenWidth * 0.5f) / borderSize).toInt());
 		val startRow = max2(0, floor((cameraY - screenHeight * 0.5f) / borderSize).toInt());
