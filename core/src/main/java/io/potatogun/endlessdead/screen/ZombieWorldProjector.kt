@@ -315,6 +315,13 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 							return true;
 						}
 					}
+					Input.NUM_0, Input.NUMPAD_0 -> {
+						if(this.zoomLevel != 1f) {
+							this.zoomLevel = 1f;
+							drawSubtitles("Zoom level: 100%");
+							return true;
+						}
+					}
 				}
 
 		return false;
