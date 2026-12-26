@@ -150,7 +150,7 @@ abstract class Gun(id: String, name: String, settings: Item.Properties) : Item(i
 		if(!infiniteBullets && bullets <= 0 && autoDestroy) {
 			if(shooter === game.player) {
 				world.projector?.drawSubtitles("Gun destroyed; no more bullets left", color = Color.SALMON);
-				game.resources.sounds.getShared("destroyed").play();
+				game.resources.sounds.getShared("destroy").play();
 			}
 			destroy();
 		}

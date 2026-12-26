@@ -55,7 +55,7 @@ class LandminePlacer : Item("landmine_placer", "Landmine Placer", Item.Propertie
 		if(remainingUses <= 0) {
 			if(user === game.player) {
 				world.projector?.drawSubtitles("Landmine placer broken; no more mines left", color=Color.SALMON);
-				game.resources.sounds.getShared("destroyed").play();
+				game.resources.sounds.getShared("destroy").play();
 			}
 			destroy();
 		}

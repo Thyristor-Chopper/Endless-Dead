@@ -192,8 +192,10 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 			}
 			Input.DELETE -> {
 				selectedItem?.let {
-					if(it.destroy())
+					if(it.destroy()) {
 						level?.projector?.drawSubtitles("${it.name} destroyed");
+						game.resources.sounds.getShared("destroy").play();
+					}
 				};
 				return true;
 			}

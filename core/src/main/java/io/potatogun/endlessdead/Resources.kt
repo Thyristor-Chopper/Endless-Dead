@@ -64,7 +64,7 @@ class Resources internal constructor() : Disposable {
 	 */
 	@JvmField val sounds = object : SharedResourceManager<Sound>("sounds/") {
 		init {
-			register("destroyed", "destroyed.wav");
+			register("destroy", "destroy.wav");
 			register("open", "open.wav");
 			register("put", "put.wav");
 			register("warp", "warp.wav");
