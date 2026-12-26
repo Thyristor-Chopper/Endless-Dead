@@ -9,9 +9,6 @@ import io.potatogun.gdxhelper.util.max2;
  */
 class TurboStreamliner : Gun("turbo_streamliner", "Turbo Streamliner", Gun.Properties(7, 850f).penetrableBullets().fireInterval(0.04f).maxBullets(500).rarity(Rarity.RARE)) {
 	@Suppress("INAPPLICABLE_JVM_NAME")
-	@get:JvmName("isContinuousUseAllowed")
-	override val allowContinuousUse = true;
-	@Suppress("INAPPLICABLE_JVM_NAME")
 	@get:JvmName("isAutoDestroyable")
 	override val autoDestroy = false;
 	private var refillTimer = 0f;

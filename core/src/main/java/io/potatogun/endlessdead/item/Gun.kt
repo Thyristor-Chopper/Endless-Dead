@@ -97,6 +97,9 @@ abstract class Gun(id: String, name: String, settings: Item.Properties) : Item(i
 	@Suppress("INAPPLICABLE_JVM_NAME")
 	@get:JvmName("isAutoDestroyable")
 	protected open val autoDestroy = true;
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@get:JvmName("isContinuousUseAllowed")
+	override val allowContinuousUse = true;
 
 	init {
 		if(settings !is Properties)
