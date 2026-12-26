@@ -1,8 +1,8 @@
 package io.potatogun.endlessdead.item;
 
 import io.potatogun.endlessdead.EndlessDead;
-import io.potatogun.endlessdead.entity.ItemSelectable;
 import io.potatogun.endlessdead.entity.Player;
+import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.screen.drawSubtitles;
 
 /**
@@ -12,8 +12,7 @@ class SpeedPotion : Item("speed_potion", "Speed Potion", Item.Properties().rarit
 	private val game = EndlessDead.instance;
 
 	// 포션을 사용하여 속도를 올린다.
-	override fun use(user: ItemSelectable): Boolean {
-		if(user.selectedItem !== this) return false;
+	override fun use(user: Entity?): Boolean {
 		if(user !is Player) return false;
 		user.increaseSpeed(30f, 30f);
 		if(user === game.player) {

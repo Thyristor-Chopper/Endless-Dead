@@ -7,7 +7,6 @@ import com.badlogic.gdx.utils.Disposable;
 import io.potatogun.endlessdead.EndlessDead;
 import io.potatogun.endlessdead.Pools;
 import io.potatogun.endlessdead.entity.Bullet;
-import io.potatogun.endlessdead.entity.ItemSelectable;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.position.Position;
@@ -171,9 +170,8 @@ abstract class Gun(id: String, name: String, settings: Item.Properties) : Item(i
 	 *
 	 * @return 성공 여부
 	 */
-	override fun use(user: ItemSelectable): Boolean {
-		if(user.selectedItem !== this) return false;
-		if(user !is Entity) return false;
+	override fun use(user: Entity?): Boolean {
+		if(user == null) return false;
 
 		// 개체 회전 각도에 맞는 임의의 위치를 생성한다.
 		val world = user.world;

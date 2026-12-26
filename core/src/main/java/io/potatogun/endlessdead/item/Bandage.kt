@@ -3,8 +3,8 @@ package io.potatogun.endlessdead.item;
 import com.badlogic.gdx.graphics.Color;
 
 import io.potatogun.endlessdead.EndlessDead;
-import io.potatogun.endlessdead.entity.ItemSelectable;
 import io.potatogun.endlessdead.entity.LivingEntity;
+import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.screen.drawSubtitles;
 
 /**
@@ -14,8 +14,7 @@ class Bandage : Item("bandage", "Bandage"), Usable {
 	private val game = EndlessDead.instance;
 
 	// 붕대를 사용하여 체력을 10만큼 회복한다.
-	override fun use(user: ItemSelectable): Boolean {
-		if(user.selectedItem !== this) return false;
+	override fun use(user: Entity?): Boolean {
 		if(user !is LivingEntity) return false;
 		if(user.health >= user.maxHealth) {
 			if(user === game.player) {

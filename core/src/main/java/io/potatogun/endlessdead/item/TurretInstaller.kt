@@ -1,7 +1,6 @@
 package io.potatogun.endlessdead.item;
 
 import io.potatogun.endlessdead.EndlessDead;
-import io.potatogun.endlessdead.entity.ItemSelectable;
 import io.potatogun.endlessdead.entity.Player;
 import io.potatogun.endlessdead.entity.TeamMember;
 import io.potatogun.endlessdead.entity.turret.FriendlyTurret;
@@ -15,9 +14,8 @@ import io.potatogun.gdxhelper.screen.drawSubtitles;
 class TurretInstaller : Item("turret_installer", "Turret Installer", Item.Properties().rarity(Rarity.RARE)), Usable {
 	private val game = EndlessDead.instance;
 
-	override fun use(user: ItemSelectable): Boolean {
-		if(user.selectedItem !== this) return false;
-		if(user !is Entity) return false;
+	override fun use(user: Entity?): Boolean {
+		if(user == null) return false;
 		val world = user.world;
 		if(world == null) return false;
 		world.entities.add(

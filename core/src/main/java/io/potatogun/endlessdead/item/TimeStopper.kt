@@ -3,7 +3,7 @@ package io.potatogun.endlessdead.item
 import com.badlogic.gdx.graphics.Color;
 
 import io.potatogun.endlessdead.EndlessDead;
-import io.potatogun.endlessdead.entity.ItemSelectable;
+import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.screen.drawSubtitles;
 import io.potatogun.gdxhelper.timer.Timer;
 import io.potatogun.gdxhelper.util.TimerAttachable;
@@ -17,9 +17,8 @@ class TimeStopper : Item("time_stopper", "Ultra Stopwatch", Item.Properties().ra
 	private val game = EndlessDead.instance;
 
 	// 타이머를 사용해서 시간을 3초 멈춘다.
-	override fun use(user: ItemSelectable): Boolean {
-		if(user.selectedItem !== this) return false;
-		if(user !== game.player) return false;
+	override fun use(user: Entity?): Boolean {
+		if(user == null || user !== game.player) return false;
 		val world = user.world;
 		if(world == null) return false;
 		if(world !is Freezable || world !is TimerAttachable) {
