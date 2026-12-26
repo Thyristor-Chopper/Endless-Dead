@@ -55,7 +55,6 @@ class EndlessDead : Game() {
 
 		// jetboy: 안드로이드 초기 AOSP 소스 내 포함된 게임 Jetboy의 배경음악
 		// mellow: Hexic Deluxe의 둘째 배경음악
-		// soft: Pou의 Connect 2 배경음악
 		val defaultMusic = "mellow";
 		val musicName = System.getProperty("zombie.backgroundMusic", defaultMusic).let { if(Pattern.matches("^[\\w]+$", it)) it else defaultMusic };
 		if(musicName != "none") {
