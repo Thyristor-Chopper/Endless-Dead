@@ -12,7 +12,7 @@ class TurboStreamliner : Gun("turbo_streamliner", "Turbo Streamliner", Gun.Prope
 	@get:JvmName("isAutoDestroyable")
 	override val autoDestroy = false;
 	private var refillTimer = 0f;
-	private val refillInterval = 60f;
+	private val refillInterval = 300f;
 
 	override fun update(delta: Float) {
 		super.update(delta);
