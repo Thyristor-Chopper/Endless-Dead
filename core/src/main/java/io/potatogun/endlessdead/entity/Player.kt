@@ -186,10 +186,13 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 
 	override fun onKeyDown(code: Int): Boolean {
 		when(code) {
+			// 아이템 버리기
 			Input.BACKTICK -> {
 				selectedItem?.let { dropComponent.dropItem(it) };
 				return true;
 			}
+
+			// 아이템 파괴
 			Input.DELETE -> {
 				selectedItem?.let {
 					if(it.destroy()) {
@@ -199,8 +202,22 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 				};
 				return true;
 			}
+
+			// 상자 상호작용
 			Input.SPACE -> {
 				interactContainer();
+				return true;
+			}
+
+			// 이전 아이템 선택
+			Input.Z, Input.COMMA -> {
+				selectPreviousItem();
+				return true;
+			}
+
+			// 다음 아이템 선택
+			Input.X, Input.PERIOD -> {
+				selectNextItem();
 				return true;
 			}
 		}

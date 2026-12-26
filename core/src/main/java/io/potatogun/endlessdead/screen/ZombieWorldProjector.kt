@@ -294,9 +294,11 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 			}
 		}
 
+		// 확대, 축소
 		if(isProjecting && game.gameManager.isPlaying)
 			if(Input.isKeyPressed(Input.CTRL))
 				when(code) {
+					// 확대
 					Input.PLUS, Input.EQUALS, Input.NUMPAD_PLUS -> {  // equals는 숫자글쇠가 없는 자판 배려용
 						val zoomLevel = this.zoomLevel;
 						if(zoomLevel < 2.95f) {
@@ -306,6 +308,8 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 							return true;
 						}
 					}
+
+					// 축소
 					Input.MINUS, Input.NUMPAD_MINUS -> {
 						val zoomLevel = this.zoomLevel;
 						if(zoomLevel > 0.35f) {
@@ -315,6 +319,8 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 							return true;
 						}
 					}
+
+					// 초기화
 					Input.NUM_0, Input.NUMPAD_0 -> {
 						if(this.zoomLevel != 1f) {
 							this.zoomLevel = 1f;
