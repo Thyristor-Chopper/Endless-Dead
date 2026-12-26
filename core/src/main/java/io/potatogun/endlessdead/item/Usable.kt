@@ -14,20 +14,18 @@ interface Usable {
 	val allowContinuousUse: Boolean
 		get() = false;
 
-	
 	/**
 	 * 아이템을 사용한다.
 	 *
-	 * @param user 아이템 사용자
-	 * @return 사용 성공 여부 (사용자가 이 아이템을 들고 있지 않은 경우 실패)
+	 * @return 사용 성공 여부
 	 */
 	fun use(): Boolean = use(null);
 
 	/**
-	 * 아이템을 사용한다.
+	 * 사용자를 지정하여 아이템을 사용한다.
 	 *
 	 * @param user 아이템 사용자
-	 * @return 사용 성공 여부 (사용자가 이 아이템을 들고 있지 않은 경우 실패)
+	 * @return 사용 성공 여부
 	 */
 	fun use(user: Entity?): Boolean;
 }
