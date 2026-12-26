@@ -135,10 +135,8 @@ abstract class Gun(id: String, name: String, settings: Item.Properties) : Item(i
 		val shooted: Int;
 		if(canFire) {
 			shooted = createBullets(target, shooter);
-
 			if(fireInterval > 0f)
 				remainingCooldown = fireInterval;
-
 			game.resources.sounds.getShared("shoot").play();
 		} else {
 			if(shooter === game.player && remainingCooldown <= 0f)  // 쿨타임 외 다른 이유로 발사 실패 시
