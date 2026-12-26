@@ -1,7 +1,7 @@
 package io.potatogun.endlessdead.entity;
 
 /**
- * 관통 방어력이 있는 개체 (관통하는 총알에게 영향을 주는 개체)
+ * 관통 방어력이 있는 개체 (관통하는 총알의 체력을 감소시키는 개체)
  */
 interface PenetratorDamagable {
 	/**
