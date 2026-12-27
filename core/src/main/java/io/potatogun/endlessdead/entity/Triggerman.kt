@@ -11,8 +11,11 @@ import io.potatogun.endlessdead.entity.component.MoveComponent;
 import io.potatogun.endlessdead.entity.listener.DamageListener;
 import io.potatogun.endlessdead.inventory.Inventory;
 import io.potatogun.endlessdead.inventory.LinearInventory;
+import io.potatogun.endlessdead.item.Bandage;
 import io.potatogun.endlessdead.item.Gun;
 import io.potatogun.endlessdead.item.Rarity;
+import io.potatogun.endlessdead.item.TurretInstaller;
+import io.potatogun.endlessdead.item.Usable;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.world.World;
 
@@ -60,14 +63,23 @@ class Triggerman private constructor(world: World, x: Float, y: Float, override 
 		super.update(delta);
 		pickupComponent?.let {
 			val selected = selectedItem;
-			val succeeded = it.pickupNearbyItems { item -> item is Gun && (selected !is Gun || item.bulletDamage > selected.bulletDamage) };
-			if(succeeded)
-				selected?.let {
-					if(dropComponent != null && Random.nextInt(2) == 0)
-						dropComponent.dropItem(it);
-					else
-						it.destroy();
-				};
+			val succeeded = it.pickupNearbyItems { item -> (item is Gun && (selected !is Gun || item.bulletDamage > selected.bulletDamage)) || item is TurretInstaller || item is Bandage };
+			if(succeeded) {
+				val selectedIndex = selectedItemIndex;
+				val newItemIndex = if(selectedIndex == 0) 1 else 0;
+				val newItem = inventory.getItem(newItemIndex);
+				if(newItem is Gun) {
+					selected?.let {
+						if(dropComponent != null && Random.nextInt(2) == 0)
+							dropComponent.dropItem(it);
+						else
+							it.destroy();
+					};
+				} else if(newItem is Usable) {
+					newItem.use(this);
+					newItem.destroy();
+				}
+			}
 		};
 		rotator.update(delta);
 		approacher.update(delta);
