@@ -155,10 +155,10 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 	private inline fun generateVaultLoot(): Item {
 		val rand = random.nextInt(100) + 1;  // 1~100
 		return when {
-			rand <= 30	-> MachineGun()			// 30% 확률
-			rand <= 60	-> Shotgun()			// 30% 확률
-			rand <= 90	-> GrenadeLauncher()	// 30% 확률
-			else		-> TurretInstaller()	// 10% 확률
+			rand <= 35	-> MachineGun()			// 35% 확률
+			rand <= 65	-> Shotgun()			// 30% 확률
+			rand <= 95	-> GrenadeLauncher()	// 30% 확률
+			else		-> TurretInstaller()	// 5% 확률
 		};
 	}
 
