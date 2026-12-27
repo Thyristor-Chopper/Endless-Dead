@@ -27,7 +27,7 @@ class TurboStreamliner : Gun("turbo_streamliner", "Turbo Streamliner", Gun.Prope
 	override fun shoot(target: Position, shooter: Entity): Int {
 		val result = super.shoot(target, shooter);
 
-		// 1분마다 총알 재장전
+		// 5분마다 총알 재장전
 		if(result > 0 && bullets <= 0)
 			refillTimer = refillInterval;
 
