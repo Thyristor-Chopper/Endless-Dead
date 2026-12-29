@@ -62,7 +62,7 @@ val stripIntrinsics by tasks.registering(proguard.gradle.ProGuardTask::class) {
 application {
 	mainClass.set("io.potatogun.endlessdead.desktop.DesktopLauncher")
 
-	applicationDefaultJvmArgs = listOf("-XX:+IgnoreUnrecognizedVMOptions", "-XstartOnFirstThread", "-XX:CompileCommand=inline,kotlin/jvm/internal/Intrinsics.*")
+	applicationDefaultJvmArgs = listOf("-XX:+IgnoreUnrecognizedVMOptions", "-XstartOnFirstThread", "-XX:CompileCommand=inline,kotlin/jvm/internal/Intrinsics.*")  // desktop:run으로 직접 실행할 때는 프로가드가 적용되지 않으므로 대신 Intrinsics 메쏘드들을 인라인함
 }
 
 tasks.shadowJar {
