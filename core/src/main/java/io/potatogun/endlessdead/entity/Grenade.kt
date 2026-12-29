@@ -22,7 +22,7 @@ import kotlin.math.sin;
  * @property shrapnelDamage      유탄 폭발 시 나오는 총알들의 피해량
  * @property shrapnelPenetration 유탄 폭발 시 나오는 총알들의 관통력
  */
-class Grenade @JvmOverloads constructor(world: World, shooter: Entity, target: Position?, speed: Float, private val shrapnelSpeed: Float, private val shrapnelDamage: Int, private val shrapnelPenetration: Int = Int.MAX_VALUE) : Bullet(world, shooter, target, speed, 0, false, 1, 24f, EndlessDead.instance.resources.textures.getShared("grenade")) {
+class Grenade @JvmOverloads constructor(world: World, shooter: Entity, target: Position?, speed: Float, private val shrapnelSpeed: Float, private val shrapnelDamage: Int, private val shrapnelPenetration: Int = Int.MAX_VALUE) : Bullet(world, shooter, target, speed, 0, false, Int.MAX_VALUE, 24f, EndlessDead.instance.resources.textures.getShared("grenade")) {
 	private val grenadeShooter = shooter;  // private val shooter로 하려 했는데 코틀린 진짜 X같은 언어가 필드 섀도잉는 또 왜 쳐 막는데 진짜 욕나오는 언어네 ㅡㅡ; (Bullet#shooter를 직접 가져오면 getShooter getter 호출이라 오버헤드 발생)
 
 	override fun onCollide(entity: LivingEntity): Boolean {
