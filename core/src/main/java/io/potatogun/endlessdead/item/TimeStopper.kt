@@ -11,12 +11,12 @@ import io.potatogun.gdxhelper.world.Freezable;
 import io.potatogun.gdxhelper.world.World;
 
 /**
- * 시간 정지기 아이템
+ * 시간 정지기
  */
 class TimeStopper : Item("time_stopper", "Ultra Stopwatch", Item.Properties().rarity(Rarity.UNCOMMON)), Usable {
 	private val game = EndlessDead.instance;
 
-	// 타이머를 사용해서 시간을 3초 멈춘다.
+	// 타이머를 사용해서 시간을 5초 멈춘다.
 	override fun use(user: Entity?): Boolean {
 		if(user == null || user !== game.player) return false;
 		val world = user.world;
@@ -34,7 +34,7 @@ class TimeStopper : Item("time_stopper", "Ultra Stopwatch", Item.Properties().ra
 		world.projector?.drawSubtitles("Time stop!");
 		game.resources.sounds.getShared("notify").play();
 		world.freeze();
-		world.attachTimer(Timer(3f) {
+		world.attachTimer(Timer(5f) {
 			world.unfreeze();
 		});
 		destroy();
