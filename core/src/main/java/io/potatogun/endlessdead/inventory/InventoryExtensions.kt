@@ -18,7 +18,7 @@ inline fun Inventory.forEach(callback: (Item) -> Unit) {
 	Pools.itemArray.use(size) { items ->
 		getItems(items);
 		for(i in 0 until items.size) {
-			val item = items[i];
+			val item = items.items[i];
 			callback(item);
 		}
 	};
