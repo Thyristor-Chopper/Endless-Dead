@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.Array as GdxArray;
 import io.potatogun.endlessdead.ArraySuppliers;
 import io.potatogun.endlessdead.entity.InventoryHolder;
 import io.potatogun.endlessdead.item.Item;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.util.ArraySuppliers as HelperArraySuppliers;
 
 import java.util.function.Consumer;
@@ -22,7 +23,7 @@ abstract class ObservableInventory : Inventory {
 	 */
 	protected fun invokeAddObservers(item: Item) {
 		for(i in 0 until addObservers.size)
-			addObservers.items[i].accept(item);
+			addObservers(i).accept(item);
 	}
 
 	/**
@@ -30,7 +31,7 @@ abstract class ObservableInventory : Inventory {
 	 */
 	protected fun invokeRemoveObservers(item: Item) {
 		for(i in 0 until removeObservers.size)
-			removeObservers.items[i].accept(item);
+			removeObservers(i).accept(item);
 	}
 
 	/**
@@ -38,7 +39,7 @@ abstract class ObservableInventory : Inventory {
 	 */
 	protected fun invokeClearObservers() {
 		for(i in 0 until clearObservers.size)
-			clearObservers.items[i].run();
+			clearObservers(i).run();
 	}
 
 	/**

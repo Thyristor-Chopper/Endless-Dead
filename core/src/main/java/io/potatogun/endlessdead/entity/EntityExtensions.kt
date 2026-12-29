@@ -2,6 +2,7 @@
 package io.potatogun.endlessdead.entity;
 
 import io.potatogun.endlessdead.Pools;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.pools.use;
 
@@ -26,7 +27,7 @@ import java.util.function.Consumer;
 	Pools.entityArray.use { nearbyEntities ->
 		world.entities.getNearby(this, nearbyEntities);
 		for(i in 0 until nearbyEntities.size) {
-			val entity = nearbyEntities.items[i];
+			val entity = nearbyEntities(i);
 			callback(entity);
 		}
 	};

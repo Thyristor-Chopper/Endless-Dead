@@ -3,6 +3,7 @@ package io.potatogun.endlessdead.inventory;
 
 import io.potatogun.endlessdead.Pools;
 import io.potatogun.endlessdead.item.Item;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.pools.use;
 
 import java.util.function.Consumer;
@@ -18,7 +19,7 @@ inline fun Inventory.forEach(callback: (Item) -> Unit) {
 	Pools.itemArray.use(size) { items ->
 		getItems(items);
 		for(i in 0 until items.size) {
-			val item = items.items[i];
+			val item = items(i);
 			callback(item);
 		}
 	};

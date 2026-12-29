@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.Disposable;
 
 import io.potatogun.endlessdead.ArraySuppliers;
 import io.potatogun.endlessdead.item.Item;
+import io.potatogun.gdxhelper.collections.invoke;
 
 import java.util.function.Consumer;
 
@@ -24,7 +25,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 			var ret = 0;
 			for(i in 0 until rows)
 				for(j in 0 until columns)
-					if(inventory.items[i].items[j] != null)
+					if(inventory(i, j) != null)
 						ret++;
 			return ret;
 		};
@@ -32,7 +33,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 		get() {
 			for(i in 0 until rows)
 				for(j in 0 until columns)
-					if(inventory.items[i].items[j] != null)
+					if(inventory(i, j) != null)
 						return false;
 			return true;
 		};
@@ -57,7 +58,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 		var emptyJ = -1;
 		rowloop@ for(i in 0 until rows)
 			for(j in 0 until columns)
-				if(inventory.items[i].items[j] == null) {
+				if(inventory(i, j) == null) {
 					emptyI = i;
 					emptyJ = j;
 					break@rowloop;
@@ -90,7 +91,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 	 */
 	fun removeItem(i: Int, j: Int, dispose: Boolean): Boolean {
 		if(i < 0 || i >= rows || j < 0 || j >= columns) return false;
-		val item = inventory.items[i].items[j];
+		val item = inventory(i, j);
 		if(item == null) return false;
 		inventory.items[i].items[j] = null;
 		item.inventory = null;
@@ -105,7 +106,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 		var n = 0;
 		for(i in 0 until rows)
 			for(j in 0 until columns) {
-				val item: Item? = inventory.items[i].items[j];
+				val item: Item? = inventory(i, j);
 				if(item != null) {
 					if(n == index) {
 						inventory.items[i].items[j] = null;
@@ -124,7 +125,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 	override fun removeItem(item: Item, dispose: Boolean): Boolean {
 		for(i in 0 until rows)
 			for(j in 0 until columns)
-				if(inventory.items[i].items[j] === item) {
+				if(inventory(i, j) === item) {
 					inventory.items[i].items[j] = null;
 					item.inventory = null;
 					invokeRemoveObservers(item);
@@ -144,7 +145,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 	 */
 	fun getItem(i: Int, j: Int): Item? {
 		if(i < 0 || i >= rows || j < 0 || j >= columns) throw IndexOutOfBoundsException("column or row out of bounds");
-		return inventory.items[i].items[j];
+		return inventory(i, j);
 	}
 
 	override fun getItem(index: Int): Item {
@@ -152,7 +153,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 		var n = 0;
 		for(i in 0 until rows)
 			for(j in 0 until columns) {
-				val item: Item? = inventory.items[i].items[j];
+				val item: Item? = inventory(i, j);
 				if(item != null) {
 					if(n == index)
 						return item;
@@ -165,7 +166,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 	override fun hasItem(item: Item): Boolean {
 		for(i in 0 until rows)
 			for(j in 0 until columns)
-				if(inventory.items[i].items[j] === item)
+				if(inventory(i, j) === item)
 					return true;
 		return false;
 	}
@@ -174,8 +175,8 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 		var n = 0;
 		for(i in 0 until rows)
 			for(j in 0 until columns)
-				if(inventory.items[i].items[j] != null) {
-					if(inventory.items[i].items[j] === item)
+				if(inventory(i, j) != null) {
+					if(inventory(i, j) === item)
 						return n;
 					n++;
 				}
@@ -192,7 +193,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 		output.clear();
 		for(i in 0 until rows)
 			for(j in 0 until columns) {
-				val item: Item? = inventory.items[i].items[j];
+				val item: Item? = inventory(i, j);
 				if(item != null)
 					output.add(item);
 			}
@@ -201,7 +202,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 	override fun clear() {
 		for(i in 0 until rows)
 			for(j in 0 until columns) {
-				val item = inventory.items[i].items[j];
+				val item = inventory(i, j);
 				if(item != null) {
 					inventory.items[i].items[j] = null;
 					item.inventory = null;
@@ -216,7 +217,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 	override fun dispose() {
 		for(i in 0 until rows)
 			for(j in 0 until columns) {
-				val item = inventory.items[i].items[j];
+				val item = inventory(i, j);
 				if(item is Disposable)
 					item.dispose();
 			}
@@ -233,7 +234,7 @@ class GridInventory(val rows: Int, val columns: Int) : ObservableInventory() {
 		for(i in 0 until rows) {
 			inventoryClone.add(GdxArray<Item?>(columns));
 			for(j in 0 until columns)
-				inventoryClone[i].add(inventory.items[i].items[j]);
+				inventoryClone[i].add(inventory(i, j));
 		}
 		return inventoryClone;
 	}

@@ -32,6 +32,7 @@ import io.potatogun.endlessdead.spawner.Spawner;
 import io.potatogun.endlessdead.spawner.ZombieSpawner;
 import io.potatogun.endlessdead.util.loadTexture;
 import io.potatogun.gdxhelper.collections.filter;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.collections.randomOrNull;
 import io.potatogun.gdxhelper.entity.isIn;
 import io.potatogun.gdxhelper.entity.manager.SpatialGrid;
@@ -252,7 +253,7 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 		// 스포너 갱신
 		if(!isFrozen)
 			for(i in 0 until spawners.size)
-				spawners.items[i].update(delta);
+				spawners(i).update(delta);
 	}
 
 	// ────────────────────────────────────────────────────────

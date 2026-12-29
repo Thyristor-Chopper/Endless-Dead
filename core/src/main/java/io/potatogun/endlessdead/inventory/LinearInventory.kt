@@ -6,6 +6,7 @@ import com.badlogic.gdx.utils.Disposable;
 import io.potatogun.endlessdead.ArraySuppliers;
 import io.potatogun.endlessdead.item.Item;
 import io.potatogun.gdxhelper.collections.ensureFullCapacity;
+import io.potatogun.gdxhelper.collections.invoke;
 
 import java.util.function.Consumer;
 
@@ -49,7 +50,7 @@ class LinearInventory @JvmOverloads constructor(override val maxSlots: Int = -1)
 
 	override fun removeItem(index: Int, dispose: Boolean): Boolean {
 		if(index < 0 || index >= inventory.size) return false;
-		val item = inventory.items[index];
+		val item = inventory(index);
 		inventory.removeIndex(index);
 		item.inventory = null;
 		invokeRemoveObservers(item);
@@ -70,7 +71,7 @@ class LinearInventory @JvmOverloads constructor(override val maxSlots: Int = -1)
 	override fun getItem(index: Int): Item {
 		if(index < 0 || index >= inventory.size)
 			throw IndexOutOfBoundsException("index out of bounds");
-		return inventory.items[index];
+		return inventory(index);
 	}
 
 	override fun hasItem(item: Item): Boolean = inventory.contains(item, true);
@@ -86,13 +87,13 @@ class LinearInventory @JvmOverloads constructor(override val maxSlots: Int = -1)
 	override fun getItems(output: GdxArray<Item>) {
 		output.clear();
 		for(i in 0 until inventory.size)
-			output.add(inventory.items[i]);
+			output.add(inventory(i));
 	}
 
 	// 주의: remove event는 역순으로 호출된다.
 	override fun clear() {
 		for(i in inventory.size - 1 downTo 0) {
-			val item = inventory.items[i];
+			val item = inventory(i);
 			item.inventory = null;
 			inventory.ordered = false;  // System.arraycopy 호출 오버헤드 제거
 			inventory.removeIndex(i);
@@ -106,7 +107,7 @@ class LinearInventory @JvmOverloads constructor(override val maxSlots: Int = -1)
 
 	override fun dispose() {
 		for(i in 0 until inventory.size) {
-			val item = inventory.items[i];
+			val item = inventory(i);
 			if(item is Disposable)
 				item.dispose();
 		}

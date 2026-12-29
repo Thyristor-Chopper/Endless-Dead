@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.Array as GdxArray;
 
 import io.potatogun.endlessdead.entity.teleportToCenter;
 import io.potatogun.endlessdead.world.ZombieWorld;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
 import io.potatogun.gdxhelper.util.Updatable;
 
@@ -62,7 +63,7 @@ class GameManager(private val game: EndlessDead) : Updatable {
 	// setter에서만 한 번 쓰이므로 인라인
 	private inline fun invokeStateObservers() {
 		for(i in 0 until stateObservers.size)
-			stateObservers.items[i].run();
+			stateObservers(i).run();
 	}
 
 	/**

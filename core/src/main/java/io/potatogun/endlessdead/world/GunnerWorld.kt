@@ -25,6 +25,7 @@ import io.potatogun.endlessdead.spawner.Spawner;
 import io.potatogun.endlessdead.spawner.TriggermanSpawner;
 import io.potatogun.endlessdead.util.loadTexture;
 import io.potatogun.gdxhelper.collections.filter;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.collections.randomOrNull;
 import io.potatogun.gdxhelper.entity.isIn;
 import io.potatogun.gdxhelper.entity.manager.SpatialGrid;
@@ -176,7 +177,7 @@ class GunnerWorld @JvmOverloads constructor(override val mainWorld: World? = nul
 		super.update(delta);
 
 		for(i in 0 until spawners.size)
-			spawners.items[i].update(delta);
+			spawners(i).update(delta);
 	}
 
 	override fun drawBackground() {
