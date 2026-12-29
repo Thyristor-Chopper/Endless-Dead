@@ -251,8 +251,8 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 				val dx = joystick.knobPercentX;
 				val dy = joystick.knobPercentY;
 				if(dx != 0f || dy != 0f) {
-					val shootJoystick = projector.shootJoystick!!;
-					if(shootJoystick.knobPercentX == 0f && shootJoystick.knobPercentY == 0f) {
+					val shootJoystick = projector.shootJoystick;
+					if(shootJoystick != null && shootJoystick.knobPercentX == 0f && shootJoystick.knobPercentY == 0f) {
 						val radians = atan2(dy, dx);
 						val degrees = toDegrees(radians.toDouble()).toFloat() - 90f;
 						rotate(degrees);
