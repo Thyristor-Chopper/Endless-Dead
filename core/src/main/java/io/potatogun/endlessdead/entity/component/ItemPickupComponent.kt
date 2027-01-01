@@ -6,6 +6,7 @@ import io.potatogun.endlessdead.entity.InventoryHolder;
 import io.potatogun.endlessdead.entity.forEachNearby;
 import io.potatogun.endlessdead.item.Item;
 import io.potatogun.gdxhelper.entity.Entity;
+import io.potatogun.gdxhelper.util.max2;
 
 import java.util.function.Predicate;
 
@@ -14,7 +15,7 @@ import java.util.function.Predicate;
  *
  * @property entity 사용자
  */
-class ItemPickupComponent<T>(private val entity: T) where T : Entity, T : InventoryHolder {
+class ItemPickupComponent<InventoryEntity>(private val entity: InventoryEntity) where InventoryEntity : Entity, InventoryEntity : InventoryHolder {
 	/**
 	 * 주변에 떨어진 아이템 중 조건에 맞는 걸 줍는다.
 	 *
@@ -23,7 +24,8 @@ class ItemPickupComponent<T>(private val entity: T) where T : Entity, T : Invent
 	 */
 	@JvmOverloads fun pickupNearbyItems(condition: Predicate<Item>? = null): Boolean {
 		var pickedUp = false;
-		entity.forEachNearby { e ->
+		val maxLength = max2(entity.width, entity.height);
+		entity.forEachNearby(maxLength + 63f) { e ->
 			if(e !is DroppedItem) return@forEachNearby;
 			if(!entity.collidesWith(e)) return@forEachNearby;
 			if(condition == null || condition.test(e.item))
@@ -39,7 +41,8 @@ class ItemPickupComponent<T>(private val entity: T) where T : Entity, T : Invent
 	 * @return 성공 여부
 	 */
 	fun pickupItem(item: Item): Boolean {
-		entity.forEachNearby { e ->
+		val maxLength = max2(entity.width, entity.height);
+		entity.forEachNearby(maxLength + 63f) { e ->
 			if(e !is DroppedItem) return@forEachNearby;
 			if(!entity.collidesWith(e)) return@forEachNearby;
 			val droppedItem = e.item;

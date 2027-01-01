@@ -11,7 +11,6 @@ import io.potatogun.endlessdead.item.TurboStreamliner;
 import io.potatogun.endlessdead.item.TurretInstaller;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.entity.isIn;
-import io.potatogun.gdxhelper.entity.manager.getClosestOf;
 import io.potatogun.gdxhelper.timer.RepeatingTimer;
 import io.potatogun.gdxhelper.timer.TimerManager;
 import io.potatogun.gdxhelper.world.World;

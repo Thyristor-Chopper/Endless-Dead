@@ -19,6 +19,7 @@ import io.potatogun.endlessdead.entity.Landmine;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.Player;
 import io.potatogun.endlessdead.entity.isSameTeamWith;
+import io.potatogun.endlessdead.entity.manager.getClosestOf;
 import io.potatogun.endlessdead.entity.zombie.Zombie;
 import io.potatogun.endlessdead.item.Cooldownable;
 import io.potatogun.endlessdead.item.Item;
@@ -32,7 +33,6 @@ import io.potatogun.gdxhelper.InputListeners;
 import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.entity.isIn;
 import io.potatogun.gdxhelper.entity.manager.countOf;
-import io.potatogun.gdxhelper.entity.manager.getClosestOf;
 import io.potatogun.gdxhelper.screen.SubtitlesDrawable;
 import io.potatogun.gdxhelper.screen.WorldProjector;
 import io.potatogun.gdxhelper.timer.RepeatingTimer;
@@ -440,7 +440,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		val player = game.player;
 		val world = player?.world;
 		if(world != null && isProjecting(world))
-			attackTarget = player.lastAttackVictim?.takeIf { isValidAttackTarget(it, player) } ?: run { world.entities.getClosestOf<LivingEntity>(player) { isValidAttackTarget(it, player) } };
+			attackTarget = player.lastAttackVictim?.takeIf { isValidAttackTarget(it, player) } ?: run { world.entities.getClosestOf<LivingEntity>(player, 456f) { isValidAttackTarget(it, player) } };
 
 		// 미터기 정보 갱신
 		updateProgressBars();

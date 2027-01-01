@@ -222,11 +222,13 @@ abstract class LivingEntity @JvmOverloads constructor(world: World? = null, name
 			damagedIndicatorTimer -= delta;
 
 		// 몸 대미지 처리
-		if(canTakeBodyDamage)
-			forEachNearby { entity ->
+		if(canTakeBodyDamage) {
+			val maxLength = max2(width, height);
+			forEachNearby(maxLength + 127f) { entity ->
 				if(entity is BodyDamagable && !isSameTeamWith(entity) && collidesWith(entity))
 					takeDamage(entity.bodyDamage, attacker = entity);
 			};
+		}
 	}
 
 	// 대미지를 입은 경우 붉게 바꾸는 고급 hook이다.

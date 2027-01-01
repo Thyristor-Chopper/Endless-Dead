@@ -295,7 +295,7 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 	internal fun interactContainer() {
 		val mainPlayer = game.player;
 		val projector = level?.projector;
-		forEachNearby { container ->
+		forEachNearby(127f) { container ->
 			if(container !is Container || !collidesWith(container)) return@forEachNearby;
 			if(container.isEmpty) {
 				putItemToContainer(container);

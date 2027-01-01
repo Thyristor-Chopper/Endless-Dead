@@ -4,6 +4,7 @@ import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.MeleeAttackable;
 import io.potatogun.endlessdead.entity.forEachNearby;
 import io.potatogun.gdxhelper.entity.Entity;
+import io.potatogun.gdxhelper.util.max2;
 
 /**
  * 근접 공격 컴포넌트
@@ -34,7 +35,8 @@ class MeleeAttackComponent(private val attacker: Entity, override val attackDama
 	}
 
 	override fun meleeAttackNearby() {
-		attacker.forEachNearby { entity ->
+		val maxLength = max2(attacker.width, attacker.height);
+		attacker.forEachNearby(maxLength + 127f) { entity ->
 			if(entity is LivingEntity && attacker.collidesWith(entity))
 				damageTarget(entity);
 		};

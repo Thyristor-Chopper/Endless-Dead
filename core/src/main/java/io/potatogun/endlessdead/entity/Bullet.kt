@@ -76,12 +76,13 @@ open class Bullet @JvmOverloads constructor(world: World, val shooter: Entity, t
 
 		// 월드 밖으로 나가면 소멸
 		val world = level;
-		val maxHalfLength = max2(width, height) * 0.5f;
+		val maxLength = max2(width, height);
+		val maxHalfLength = maxLength * 0.5f;
 		if(world != null && (x < 0f - maxHalfLength - slack || x > world.width + maxHalfLength + slack || y < 0f - maxHalfLength - slack || y > world.height + maxHalfLength + slack))
 			this.remove();
 
 		// 날아갈 때마다 임의의 개체랑 충돌하는지 검사해서 대미지를 준다.
-		forEachNearby { entity ->
+		forEachNearby(maxLength + 127f) { entity ->
 			if(entity !== shooter && entity is LivingEntity && !entity.isInvincible && !isSameTeamWith(entity) && collidesWith(entity)) {
 				val process = onCollide(entity);
 				if(level == null) return;  // onCollidePreProcess에서 이 개체를 제거했을 때 대비

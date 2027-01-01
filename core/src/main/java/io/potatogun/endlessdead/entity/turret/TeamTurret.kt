@@ -5,8 +5,8 @@ import com.badlogic.gdx.graphics.Texture;
 import io.potatogun.endlessdead.entity.Bullet;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.component.AutoTargeter;
+import io.potatogun.endlessdead.entity.manager.getClosestOf;
 import io.potatogun.endlessdead.item.Item;
-import io.potatogun.gdxhelper.entity.manager.getClosestOf;
 import io.potatogun.gdxhelper.world.World;
 
 /**
@@ -24,7 +24,7 @@ import io.potatogun.gdxhelper.world.World;
  * @param texture     개체 텍스처
  */
 abstract class TeamTurret(world: World, name: String, x: Float, y: Float, width: Float, height: Float, team: String?, gun: Item?, followRange: Float, health: Int, isPermanent: Boolean = false, texture: Texture) : Turret(world, name, x, y, width, height, gun, health, isPermanent, texture) {
-	private val autoTargeter: AutoTargeter = AutoTargeter(this, followRange) { level?.let { it.entities.getClosestOf<LivingEntity>(this) { autoTargeter.isValidTarget(it) && it !is Bullet } } };
+	private val autoTargeter: AutoTargeter = AutoTargeter(this, followRange) { level?.let { it.entities.getClosestOf<LivingEntity>(this, followRange) { autoTargeter.isValidTarget(it) && it !is Bullet } } };
 	override val target: LivingEntity? by autoTargeter::target;
 	override val followRange: Float by autoTargeter::followRange;
 

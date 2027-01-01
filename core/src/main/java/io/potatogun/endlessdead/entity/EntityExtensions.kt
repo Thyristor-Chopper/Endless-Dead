@@ -19,13 +19,14 @@ import java.util.function.Consumer;
 /**
  * 주변 개체를 순회하면서 작업을 실행한다. (코틀린 전용)
  *
- * @param callback 실행할 서브루틴
+ * @param maxDistance 최대 거리
+ * @param callback    실행할 서브루틴
  */
-@JvmSynthetic inline fun Entity.forEachNearby(callback: (Entity) -> Unit) {
+@JvmSynthetic inline fun Entity.forEachNearby(maxDistance: Float, callback: (Entity) -> Unit) {
 	val world = this.world;
 	if(world == null) return;
 	Pools.entityArray.use { nearbyEntities ->
-		world.entities.getNearby(this, nearbyEntities);
+		world.entities.getNearby(this, maxDistance, nearbyEntities);
 		for(i in 0 until nearbyEntities.size) {
 			val entity = nearbyEntities(i);
 			callback(entity);
@@ -38,12 +39,13 @@ import java.util.function.Consumer;
  *
  * 람다가 인라인되지 못하고 쓸 데 없이 변수 캡처 등이 발생할 수 있으므로 사용을 권장하지 않는다.
  *
- * @param callback 실행할 서브루틴
+ * @param maxDistance 최대 거리
+ * @param callback    실행할 서브루틴
  */
 @Deprecated(message = "using this function is discouraged due to lambda overhead such as variable capturing", level = DeprecationLevel.WARNING)
 @SinceKotlin("9999.9")
-fun Entity.forEachNearby(callback: Consumer<Entity>) {
-	forEachNearby(callback::accept);
+fun Entity.forEachNearby(maxDistance: Float, callback: Consumer<Entity>) {
+	forEachNearby(maxDistance, callback::accept);
 }
 
 /**

@@ -10,7 +10,6 @@ import io.potatogun.endlessdead.entity.listener.DamageListener;
 import io.potatogun.endlessdead.item.Gun;
 import io.potatogun.endlessdead.item.Rarity;
 import io.potatogun.gdxhelper.entity.Entity;
-import io.potatogun.gdxhelper.entity.manager.getClosestOf;
 import io.potatogun.gdxhelper.world.World;
 
 /**
