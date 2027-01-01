@@ -9,7 +9,7 @@ import io.potatogun.endlessdead.entity.Landmine;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.MeleeAttackable;
 import io.potatogun.endlessdead.entity.Movable;
-import io.potatogun.endlessdead.entity.PenetratorDamagable;
+import io.potatogun.endlessdead.entity.PenetratorDamageable;
 import io.potatogun.endlessdead.entity.Player;
 import io.potatogun.endlessdead.entity.Targetable;
 import io.potatogun.endlessdead.entity.ai.ApproachTarget;
@@ -32,7 +32,7 @@ import io.potatogun.gdxhelper.world.World;
  * @param height   세로 크기 (픽셀)
  * @param settings 좀비 옵션
  */
-abstract class Zombie(world: World, name: String, x: Float, y: Float, width: Float, height: Float, settings: Properties) : LivingEntity(world, name, x, y, width, height, settings.health, EndlessDead.instance.resources.textures.getShared("zombie")), MeleeAttackable, DamageListener, PenetratorDamagable, Movable, Targetable, KillScorable {
+abstract class Zombie(world: World, name: String, x: Float, y: Float, width: Float, height: Float, settings: Properties) : LivingEntity(world, name, x, y, width, height, settings.health, EndlessDead.instance.resources.textures.getShared("zombie")), MeleeAttackable, DamageListener, PenetratorDamageable, Movable, Targetable, KillScorable {
 	private val game = EndlessDead.instance;
 	private val meleeAttackComponent = MeleeAttackComponent(this, settings.attackDamage, 0.3f);
 	override val attackDamage: Int by meleeAttackComponent::attackDamage;

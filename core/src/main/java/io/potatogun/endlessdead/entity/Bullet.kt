@@ -89,7 +89,7 @@ open class Bullet @JvmOverloads constructor(world: World, val shooter: Entity, t
 				if(!process) return@forEachNearby;
 				entity.takeDamage(damage, attacker = shooter);  // 무적 시간이 필요하면 추가...
 				if(isPenetrable) {
-					if(entity is PenetratorDamagable) {
+					if(entity is PenetratorDamageable) {
 						this.takeDamage(entity.penetrationDamage, attacker = entity);
 						if(!isAlive)
 							return;

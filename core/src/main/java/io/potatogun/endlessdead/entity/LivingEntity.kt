@@ -225,7 +225,7 @@ abstract class LivingEntity @JvmOverloads constructor(world: World? = null, name
 		if(canTakeBodyDamage) {
 			val maxLength = max2(width, height);
 			forEachNearby(maxLength + 127f) { entity ->
-				if(entity is BodyDamagable && !isSameTeamWith(entity) && collidesWith(entity))
+				if(entity is BodyDamageable && !isSameTeamWith(entity) && collidesWith(entity))
 					takeDamage(entity.bodyDamage, attacker = entity);
 			};
 		}
