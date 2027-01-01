@@ -52,7 +52,7 @@ class TrapPlacer : Item("trap_placer", "Trap Placer", Item.Properties().rarity(R
 		remainingUses--;
 		if(remainingUses <= 0) {
 			if(user === game.player) {
-				world.projector?.drawSubtitles("Trap placer broken; no more mines left", color=Color.SALMON);
+				world.projector?.drawSubtitles("Trap placer broken; no more traps left", color=Color.SALMON);
 				game.resources.sounds.getShared("destroy").play();
 			}
 			destroy();
