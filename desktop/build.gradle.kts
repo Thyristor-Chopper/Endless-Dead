@@ -76,7 +76,7 @@ tasks.shadowJar {
 		attributes["Main-Class"] = application.mainClass.get()
 	}
 
-	// 코틀린 이 개 미친 컴파일러가 단언 연산자로 내가 null이 아니라고 하는데도 Intrinsics.checkNotNull 호출하고 자빠졌어 끄는 옵션도 없어서 그깟 이거 하나 때문에 프로가드 쓰게 만들이 증말
+	// 코틀린 이 개 미친 컴파일러가 단언 연산자로 내가 null이 아니라고 하는데도 Intrinsics.checkNotNull 호출하고 자빠졌어 끄는 옵션도 없어서 그깟 이거 하나 때문에 프로가드 쓰게 만들어 증말
 	dependsOn(stripIntrinsics)
 
 	val desktopClasses = sourceSets.main.get().output.classesDirs.files.map { it.canonicalPath }
