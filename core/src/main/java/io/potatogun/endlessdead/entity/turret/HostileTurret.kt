@@ -2,9 +2,9 @@ package io.potatogun.endlessdead.entity.turret;
 
 import io.potatogun.endlessdead.EndlessDead;
 import io.potatogun.endlessdead.entity.KillScorable;
-import io.potatogun.endlessdead.entity.Landmine;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.Player;
+import io.potatogun.endlessdead.entity.Trap;
 import io.potatogun.endlessdead.entity.component.AutoTargeter;
 import io.potatogun.endlessdead.entity.listener.DamageListener;
 import io.potatogun.endlessdead.item.Gun;
@@ -33,7 +33,7 @@ class HostileTurret(world: World, x: Float, y: Float, isPermanent: Boolean = fal
 
 	// 누군가가 포탑을 공격하면 처치 대상을 그자로 한다.
 	override fun onDamage(damage: Int, attacker: Entity?) {
-		if(attacker is Landmine) return;
+		if(attacker is Trap) return;
 		if(attacker is LivingEntity)
 			autoTargeter.target = attacker;
 	}

@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 
 import io.potatogun.endlessdead.EndlessDead;
 import io.potatogun.endlessdead.entity.Bullet;
-import io.potatogun.endlessdead.entity.Landmine;
+import io.potatogun.endlessdead.entity.Trap;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.screen.drawSubtitles;
 
@@ -17,16 +17,16 @@ import kotlin.math.sin;
 /**
  * 지뢰 설치기
  */
-class LandminePlacer : Item("landmine_placer", "Landmine Placer", Item.Properties().rarity(Rarity.UNCOMMON)), LimitedUsable {
+class TrapPlacer : Item("trap_placer", "Trap Placer", Item.Properties().rarity(Rarity.UNCOMMON)), LimitedUsable {
 	private val game = EndlessDead.instance;
 	/**
 	 * 지뢰 피해량
 	 */
-	val landmineDamage = 3;
+	val trapDamage = 3;
 	/**
 	 * 지뢰 지속 시간(초)
 	 */
-	val landmineHealth = 600;
+	val trapHealth = 600;
 	/**
 	 * 최대 사용 횟수
 	 */
@@ -47,12 +47,12 @@ class LandminePlacer : Item("landmine_placer", "Landmine Placer", Item.Propertie
 		val targetX = cos(radians) * distance + user.x;
 		val targetY = sin(radians) * distance + user.y;
 
-		world.entities.add(Landmine(world, targetX, targetY, user, landmineDamage, landmineHealth));
+		world.entities.add(Trap(world, targetX, targetY, user, trapDamage, trapHealth));
 		game.resources.sounds.getShared("shoot").play();
 		remainingUses--;
 		if(remainingUses <= 0) {
 			if(user === game.player) {
-				world.projector?.drawSubtitles("Landmine placer broken; no more mines left", color=Color.SALMON);
+				world.projector?.drawSubtitles("Trap placer broken; no more mines left", color=Color.SALMON);
 				game.resources.sounds.getShared("destroy").play();
 			}
 			destroy();

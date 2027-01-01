@@ -21,7 +21,7 @@ import io.potatogun.gdxhelper.world.World;
  * @param    size         지뢰 지름
  * @param    texture      지뢰 텍스처
  */
-class Landmine @JvmOverloads constructor(world: World, x: Float, y: Float, val installer: Entity, val damage: Int, health: Int, size: Float = 32f, texture: Texture = EndlessDead.instance.resources.textures.getShared("landmine")) : LivingEntity(world, "Landmine", x, y, size, size, health, texture), BodyDamageable {
+class Trap @JvmOverloads constructor(world: World, x: Float, y: Float, val installer: Entity, val damage: Int, health: Int, size: Float = 32f, texture: Texture = EndlessDead.instance.resources.textures.getShared("trap")) : LivingEntity(world, "Trap", x, y, size, size, health, texture), BodyDamageable {
 	override val damageInvincibilityDuration = 0.1f;
 	override val bodyDamage = damage;
 	val timers = TimerManager();

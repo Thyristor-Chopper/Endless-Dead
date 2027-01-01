@@ -5,13 +5,13 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import io.potatogun.endlessdead.EndlessDead;
 import io.potatogun.endlessdead.entity.KillScorable;
-import io.potatogun.endlessdead.entity.Landmine;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.MeleeAttackable;
 import io.potatogun.endlessdead.entity.Movable;
 import io.potatogun.endlessdead.entity.PenetratorDamageable;
 import io.potatogun.endlessdead.entity.Player;
 import io.potatogun.endlessdead.entity.Targetable;
+import io.potatogun.endlessdead.entity.Trap;
 import io.potatogun.endlessdead.entity.ai.ApproachTarget;
 import io.potatogun.endlessdead.entity.ai.MeleeAttackTarget;
 import io.potatogun.endlessdead.entity.component.AutoTargeter;
@@ -91,7 +91,7 @@ abstract class Zombie(world: World, name: String, x: Float, y: Float, width: Flo
 
 	// 누군가(총잡이, 포탑, 좀비 등)가 자신을 공격하면 처치 대상을 그자로 한다. 단, 자연 생성된 포탑은 공격 불가이기 때문에 그것에게 공격받아도 그걸 타겟하지는 않는다.
 	override fun onDamage(damage: Int, attacker: Entity?) {
-		if(attacker is Landmine) return;  // 지뢰는 제외
+		if(attacker is Trap) return;  // 지뢰는 제외
 		if(attacker is LivingEntity)
 			autoTargeter.target = attacker;
 	}

@@ -370,7 +370,7 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 	}
 
 	override fun onAttack(victim: LivingEntity) {
-		if(victim !is Bullet && victim !is Landmine && lastAttackVictim !== victim)
+		if(victim !is Bullet && victim !is Trap && lastAttackVictim !== victim)
 			wrLastAttackVictim = WeakReference(victim);
 	}
 

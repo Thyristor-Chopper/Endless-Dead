@@ -29,7 +29,7 @@ class Portal(world: World, x: Float = 0f, y: Float = 0f, private val destination
 
 		val player = game.player;
 		forEachNearby(127f) { entity ->
-			if(entity is LivingEntity && entity !is Bullet && entity !is Landmine && entity !is Turret && entity !is Summoner && collidesWith(entity)) {
+			if(entity is LivingEntity && entity !is Bullet && entity !is Trap && entity !is Turret && entity !is Summoner && collidesWith(entity)) {
 				if(entity === player) {
 					entity.world?.projector?.loadWorld(destination);
 					game.resources.sounds.getShared("warp").play();

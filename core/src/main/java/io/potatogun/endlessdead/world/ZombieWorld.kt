@@ -21,11 +21,11 @@ import io.potatogun.endlessdead.entity.turret.HostileTurret;
 import io.potatogun.endlessdead.item.Bandage;
 import io.potatogun.endlessdead.item.GrenadeLauncher;
 import io.potatogun.endlessdead.item.Item;
-import io.potatogun.endlessdead.item.LandminePlacer;
 import io.potatogun.endlessdead.item.MachineGun;
 import io.potatogun.endlessdead.item.Shotgun;
 import io.potatogun.endlessdead.item.SpeedPotion;
 import io.potatogun.endlessdead.item.TimeStopper;
+import io.potatogun.endlessdead.item.TrapPlacer;
 import io.potatogun.endlessdead.item.TurretInstaller;
 import io.potatogun.endlessdead.spawner.GiantZombieSpawner;
 import io.potatogun.endlessdead.spawner.Spawner;
@@ -218,7 +218,7 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 			rand <= 650	-> Shotgun()			// 30% 확률
 			rand <= 850	-> Bandage()			// 20% 확률
 			rand <= 900	-> SpeedPotion()		// 5% 확률
-			rand <= 950	-> LandminePlacer()		// 5% 확률
+			rand <= 950	-> TrapPlacer()		// 5% 확률
 			rand <= 970	-> GrenadeLauncher()	// 2% 확률
 			else		-> {
 				if(rand >= 1000 && allowRare)

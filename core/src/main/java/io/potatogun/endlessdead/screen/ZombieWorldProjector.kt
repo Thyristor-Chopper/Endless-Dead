@@ -15,9 +15,9 @@ import io.potatogun.endlessdead.EndlessDead;
 import io.potatogun.endlessdead.Pools;
 import io.potatogun.endlessdead.TitleBar;
 import io.potatogun.endlessdead.entity.Bullet;
-import io.potatogun.endlessdead.entity.Landmine;
 import io.potatogun.endlessdead.entity.LivingEntity;
 import io.potatogun.endlessdead.entity.Player;
+import io.potatogun.endlessdead.entity.Trap;
 import io.potatogun.endlessdead.entity.isSameTeamWith;
 import io.potatogun.endlessdead.entity.manager.getClosestOf;
 import io.potatogun.endlessdead.entity.zombie.Zombie;
@@ -557,7 +557,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		}
 	}
 
-	private inline fun isValidAttackTarget(target: LivingEntity?, player: Player) = target != null && !target.isInvincible && target !is Bullet && target !is Landmine && target.isAlive && target.distanceTo(player) <= 456f;
+	private inline fun isValidAttackTarget(target: LivingEntity?, player: Player) = target != null && !target.isInvincible && target !is Bullet && target !is Trap && target.isAlive && target.distanceTo(player) <= 456f;
 
 	/**
 	 * 일시 정지 상태에서 매 프레임 로직
