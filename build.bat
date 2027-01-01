@@ -1,1 +1,1 @@
-@gradlew :desktop:shadowJar
+@gradlew :desktop:proguard

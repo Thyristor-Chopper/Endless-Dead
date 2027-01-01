@@ -7,8 +7,6 @@
 }
 
 -dontobfuscate
--dontshrink
--dontnote
 -dontwarn **
 -keepattributes *
 -keep class * { *; }

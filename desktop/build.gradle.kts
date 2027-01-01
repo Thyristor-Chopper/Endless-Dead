@@ -1,8 +1,4 @@
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
-val buildDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyMMdd-HHmm"))
+import proguard.gradle.ProGuardTask
 
 plugins {
 	kotlin("jvm")
@@ -31,34 +27,6 @@ buildscript {
     }
 }
 
-val strippedClassesDir = layout.buildDirectory.dir("proguard-classes")
-
-val cleanStrippedClasses by tasks.registering(Delete::class) {
-	delete(strippedClassesDir)
-}
-
-val stripIntrinsics by tasks.registering(proguard.gradle.ProGuardTask::class) {
-	dependsOn(cleanStrippedClasses, "classes", ":core:classes", ":gdxhelper:classes")
-	configuration(rootProject.file("proguard-intrinsics.pro"))
-
-	injars(sourceSets.main.get().output.classesDirs)
-	injars(project(":gdxhelper").sourceSets.main.get().output.classesDirs)
-	injars(project(":core").sourceSets.main.get().output.classesDirs)
-	outjars(strippedClassesDir)
-
-	val jmodsDir = file("${System.getProperty("java.home")}/jmods")
-	if(jmodsDir.exists()) {
-		libraryjars(mapOf("jarfilter" to "!**.jar", "filter" to "!module-info.class"), jmodsDir.listFiles { file -> file.extension == "jmod" }?.toList() ?: emptyList<File>())
-	} else {
-		libraryjars("${System.getProperty("java.home")}/lib/rt.jar")
-	}
-
-	val localJars = setOf(project(":core").tasks.named<Jar>("jar").get().archiveFile.get().asFile.canonicalPath, project(":gdxhelper").tasks.named<Jar>("jar").get().archiveFile.get().asFile.canonicalPath)
-	libraryjars(configurations.runtimeClasspath.get().files.filter {
-		it.isFile && it.canonicalPath !in localJars
-	})
-}
-
 application {
 	mainClass.set("io.potatogun.endlessdead.desktop.DesktopLauncher")
 
@@ -67,26 +35,29 @@ application {
 
 tasks.shadowJar {
 	archiveBaseName.set(rootProject.name)
-	archiveClassifier.set("")
-	archiveVersion.set(buildDate)
+	archiveClassifier.set("preoptimize")
+	archiveVersion.set("")
 
 	mergeServiceFiles()
 
 	manifest {
 		attributes["Main-Class"] = application.mainClass.get()
 	}
+}
 
-	// 코틀린 이 개 미친 컴파일러가 단언 연산자로 내가 null이 아니라고 하는데도 Intrinsics.checkNotNull 호출하고 자빠졌어 끄는 옵션도 없어서 그깟 이거 하나 때문에 프로가드 쓰게 만들어 증말
-	dependsOn(stripIntrinsics)
+// 코틀린 이 미친 컴파일러가 단언 연산자로 내가 null이 아니라고 하는데도 Intrinsics.checkNotNull 호출하고 자빠졌어 끄는 옵션도 없어서 그깟 이거 하나 때문에 프로가드 쓰게 만들어 증말
+tasks.register<ProGuardTask>("proguard") {
+	dependsOn(tasks.shadowJar)
 
-	val desktopClasses = sourceSets.main.get().output.classesDirs.files.map { it.canonicalPath }
-	val helperClasses = project(":gdxhelper").sourceSets.main.get().output.classesDirs.files.map { it.canonicalPath }
-	val coreClasses = project(":core").sourceSets.main.get().output.classesDirs.files.map { it.canonicalPath }
-	val allClasses = desktopClasses + coreClasses + helperClasses;
-	exclude { element ->
-		val path = element.file?.canonicalPath ?: return@exclude false
-		allClasses.any { path.startsWith(it) }
+	injars(tasks.shadowJar.get().archiveFile)
+	outjars(layout.buildDirectory.file("libs/${rootProject.name}.jar"))
+
+	val jmodsDir = file("${System.getProperty("java.home")}/jmods")
+	if(jmodsDir.exists()) {
+		libraryjars(mapOf("jarfilter" to "!**.jar", "filter" to "!module-info.class"), jmodsDir.listFiles { file -> file.extension == "jmod" }?.toList() ?: emptyList<File>())
+	} else {
+		libraryjars("${System.getProperty("java.home")}/lib/rt.jar")
 	}
 
-	from(strippedClassesDir)
+	configuration(rootProject.file("proguard-intrinsics.pro"))
 }
