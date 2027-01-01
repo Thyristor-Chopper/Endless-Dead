@@ -75,7 +75,7 @@ class EndlessDead : Game() {
 			val width = Window.realWidth.toFloat();
 			val height = Window.realHeight.toFloat();
 			val dp = width / Gdx.graphics.density;
-			val fixedWidth = (dp * 1f).toInt();
+			val fixedWidth = dp.toInt();
 			val fixedHeight = (dp * (height / width)).toInt();
 			Window.setFixedSize(fixedWidth, fixedHeight);
 		}
