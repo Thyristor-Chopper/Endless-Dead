@@ -1,4 +1,3 @@
-@file:JvmName("AndroidLauncher")
 package io.potatogun.endlessdead.android;
 
 import android.content.Context;
