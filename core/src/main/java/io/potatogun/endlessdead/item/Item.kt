@@ -106,7 +106,7 @@ abstract class Item @JvmOverloads constructor(id: String, val name: String, sett
 	 */
 	class Textures private constructor(private val game: ApplicationListener) : SharedResourceManager<Texture>("textures/item/") {
 		private val nonExistent = ObjectSet<String>(16);
-		val defaultTexture: Texture by lazy { getShared("default") };
+		val defaultTexture: Texture by lazy(LazyThreadSafetyMode.NONE) { getShared("default") };
 
 		init {
 			if(instances.containsKey(game))

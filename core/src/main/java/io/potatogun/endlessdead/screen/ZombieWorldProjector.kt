@@ -63,7 +63,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 	// 제목 표시줄에 표시할 정보의 인덱스
 	private var currentTitleInfo = 0;
 	// 로드된 월드가 없을 때 보일 placeholder 배경
-	private val lzStillCut = lazy { loadTexture("title/still_cut.bmp") };
+	private val lzStillCut = lazy(LazyThreadSafetyMode.NONE) { loadTexture("title/still_cut.bmp") };
 	// 타이머
 	private val timers = TimerManager();
 	// 자막 관련 필드들.
