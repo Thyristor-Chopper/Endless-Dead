@@ -20,7 +20,7 @@ class InventoryItemSelector(private val inventory: Inventory) : ItemSelectable {
 
 			try {
 				return inventory.getItem(selectedItemIndex);
-			} catch(e: IndexOutOfBoundsException) {
+			} catch(e: IndexOutOfBoundsException) {  // 위에서 이미 예외 방지를 해서 이 예외는 웬만하면 발생하지 않을 것
 				return resetGet();
 			}
 		};
