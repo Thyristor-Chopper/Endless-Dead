@@ -53,6 +53,8 @@ android {
 	packaging {
         resources {
 			excludes.add("/textures/**")
+			excludes.add("/music/**")
+			excludes.add("/sounds/**")
 		}
 	}
 
@@ -73,9 +75,9 @@ android {
 		release {
 			signingConfig = signingConfigs.getByName("release")
 			isMinifyEnabled = false
-			// isShrinkResources = false
+			// isShrinkResources = true
 
-			// proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), rootProject.file("proguard-intrinsics.pro"))
+			// proguardFiles(rootProject.file("proguard-intrinsics.pro"))
 		}
 	}
 

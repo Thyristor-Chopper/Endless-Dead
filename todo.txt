@@ -1,0 +1,5 @@
+1. MutablePosition equals/hashCode 계약 정상화
+
+2. 모든 개체관리자에 nearbyThreshold(maxDistance로 바꿔서 getNearby의 매개변수로 편입)를 넣고 spatial grid에는 이 값으로 주변 격자 개수를 정해서 주변 개체 가져오기
+
+2-1. 이 최적화를 활용해서 포탑 targeter 공격 대상 선정 및 월드뷰어의 공격대상 체력미터기 스캔도 전 개체 전수조사에서 getNearby를 쓰게 수정
