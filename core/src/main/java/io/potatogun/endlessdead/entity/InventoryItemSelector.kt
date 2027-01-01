@@ -102,7 +102,7 @@ class InventoryItemSelector(private val inventory: Inventory) : ItemSelectable {
 		selectedItemIndex = -1;
 	}
 
-	private inline fun resetGet(): Item? {
+	private fun resetGet(): Item? {
 		val size = inventory.size;
 		if(size == 0) {
 			selectedItemIndex = -1;

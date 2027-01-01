@@ -52,7 +52,5 @@ fun Entity.forEachNearby(maxDistance: Float, callback: Consumer<Entity>) {
  * 월드의 중심으로 순간이동한다.
  */
 inline fun Entity.teleportToCenter() {
-	val world = this.world;
-	if(world == null) return;
-	teleport(world.width * 0.5f + 0.1f, world.height * 0.5f + 0.1f);  // 0.1: 렌더링 버그를 막기 위한 미세 오프셋
+	world?.let { world -> teleport(world.width * 0.5f + 0.1f, world.height * 0.5f + 0.1f) };  // 0.1: 렌더링 버그를 막기 위한 미세 오프셋
 }

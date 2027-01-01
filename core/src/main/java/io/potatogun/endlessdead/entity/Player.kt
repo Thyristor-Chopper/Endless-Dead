@@ -315,7 +315,7 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 		};
 	}
 
-	private inline fun putItemToContainer(container: Container) {
+	private fun putItemToContainer(container: Container) {
 		selectedItem?.let {
 			if(this === game.player) {
 				level?.projector?.drawSubtitles("Put ${it.name} into the container");
@@ -328,7 +328,7 @@ class Player private constructor(world: World? = null, x: Float = 0f, y: Float =
 		};
 	}
 
-	private inline fun takeItemFromContainer(container: Container) {
+	private fun takeItemFromContainer(container: Container) {
 		val isPlayerItem = container.isPlayerItem;
 		val item: Item? = container.takeItem(this);
 		if(item == null) {

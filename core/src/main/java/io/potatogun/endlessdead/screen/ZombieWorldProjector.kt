@@ -241,13 +241,12 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		}
 	}
 
-	private inline fun disposeParentWorld() {  // 원래는 세 군데에 직접 작성했던 코드라 인라인이다.
+	private fun disposeParentWorld() {
 		projectingWorld?.let { world ->
-			if(world is SpecialWorld) {
-				val mainWorld = world.mainWorld;
-				if(mainWorld != null)
-					game.taskQueue.post(mainWorld, WorldProjector.safeDisposeWorld);
-			}
+			if(world !is SpecialWorld) return@let;
+			val mainWorld = world.mainWorld;
+			if(mainWorld != null)
+				game.taskQueue.post(mainWorld, WorldProjector.safeDisposeWorld);
 		};
 	}
 
@@ -397,7 +396,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		return mouseX >= x && mouseX <= x + actor.width && mouseY >= y && mouseY <= y + actor.height;
 	}
 
-	private inline fun setJoystickBounds() {
+	private fun setJoystickBounds() {
 		if(joystick == null || shootJoystick == null) return;  // 둘 중 하나만 null인 경우는 없음
 		val size = Window.height * 0.25f;
 		val knobSize = size * 0.421875f;
@@ -782,8 +781,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		}.also { timers.register(it) };
 	}
 
-	// 간단한 함수라 인라인
-	private inline fun clearSubtitles() {
+	private fun clearSubtitles() {
 		subtitlesTimer?.let {
 			timers.unregister(it);
 			subtitlesTimer = null;
