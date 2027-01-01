@@ -1,1 +1,1 @@
-﻿1. MutablePosition equals/hashCode 계약 정상화
+1. MutablePosition equals/hashCode 계약 정상화
