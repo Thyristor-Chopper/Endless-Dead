@@ -38,7 +38,7 @@ class Grenade @JvmOverloads constructor(world: World, shooter: Entity, target: P
 		val radius = 128f;
 		val bulletTarget = Pools.position.obtain();
 		var i = 0f;
-		val maxAngle = (2f * Math.PI).toFloat();
+		val maxAngle = (2f * Math.PI).toFloat() - 0.0013f;
 		while(i < maxAngle) {  // 코틀린 이 X같은 언어 왜 for(초기식; 조건식; 증감식) 없어 어떤 놈이 없애자고 했어
 			val targetX = x + radius * cos(i);
 			val targetY = y + radius * sin(i);
