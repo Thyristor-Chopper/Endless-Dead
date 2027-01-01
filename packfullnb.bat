@@ -19,7 +19,7 @@ for /r %%i in (*.kt *.java *.gradle *.gradle.kts *.cmd *.sh *.bat proguard*.pro 
 )
 
 echo Adding commit history...
-echo ---- Git commit history ---->>src_packed_nb.txt
+echo ---- Git commit history ---->>src_packed.txt
 echo(>>src_packed.txt
 git --no-pager log --reverse --pretty=format:"[%%ad] [%%cn] %%h: %%s" --date=format:"%%Y-%%m-%%d %%H:%%M:%%S">>src_packed.txt
 echo(>>src_packed.txt
