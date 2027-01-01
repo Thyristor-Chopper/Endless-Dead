@@ -218,7 +218,7 @@ class ZombieWorld : World(2560f, 2560f, SpatialGrid(256, 128f), font = EndlessDe
 			rand <= 650	-> Shotgun()			// 30% 확률
 			rand <= 850	-> Bandage()			// 20% 확률
 			rand <= 900	-> SpeedPotion()		// 5% 확률
-			rand <= 950	-> TrapPlacer()		// 5% 확률
+			rand <= 950	-> TrapPlacer()			// 5% 확률
 			rand <= 970	-> GrenadeLauncher()	// 2% 확률
 			else		-> {
 				if(rand >= 1000 && allowRare)
