@@ -110,7 +110,7 @@ abstract class Item @JvmOverloads constructor(id: String, val name: String, sett
 
 		init {
 			if(instances.containsKey(game))
-				throw IllegalStateException("item texture manger for this game instance has already been created");
+				throw IllegalStateException("item texture manager for this game instance has already been created");
 			instances.put(game, this);
 
 			register("default", "default.bmp");
