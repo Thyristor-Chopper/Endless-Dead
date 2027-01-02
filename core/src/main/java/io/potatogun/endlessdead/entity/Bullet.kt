@@ -85,7 +85,7 @@ open class Bullet @JvmOverloads constructor(world: World, val shooter: Entity, t
 		forEachNearby(maxLength + 127f) { entity ->
 			if(entity !== shooter && entity is LivingEntity && !entity.isInvincible && !isSameTeamWith(entity) && collidesWith(entity)) {
 				val process = onCollide(entity);
-				if(level == null) return;  // onCollidePreProcess에서 이 개체를 제거했을 때 대비
+				if(level == null) return;  // onCollide에서 이 개체를 제거했을 때 대비
 				if(!process) return@forEachNearby;
 				entity.takeDamage(damage, attacker = shooter);  // 무적 시간이 필요하면 추가...
 				if(isPenetrable) {

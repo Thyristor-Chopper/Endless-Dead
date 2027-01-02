@@ -30,7 +30,7 @@ class Grenade @JvmOverloads constructor(world: World, shooter: Entity, target: P
 		return false;
 	}
 
-	private inline fun explode() {  // onCollidePreProcess에서 한 번만 쓰이므로 인라인
+	private inline fun explode() {  // onCollide에서 한 번만 쓰이므로 인라인
 		val world = level;
 		if(world == null) return;
 		val x = this.x;

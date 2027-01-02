@@ -15,9 +15,6 @@ import io.potatogun.gdxhelper.util.Updatable;
  * @property game 게임 인스턴스
  */
 class GameManager(private val game: EndlessDead) : Updatable {
-	/**
-	 * 라운드 숨김 여부
-	 */
 	private val instantGame = java.lang.Boolean.getBoolean("zombie.instantGame");
 	/**
 	 * 게임의 현재 상태
