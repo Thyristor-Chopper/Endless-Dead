@@ -70,7 +70,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 	private var subtitlesTimer: Timer? = null;
 	override val subtitlesDuration = 3f;
 	override val subtitlesColor = Color.WHITE;
-	private var currentSubtitlesMessage: String = "";
+	private var currentSubtitlesMessage: CharSequence = "";
 	private var currentSubtitlesColor = subtitlesColor;
 	@get:JvmName("isSubtitlesVisible") private val subtitlesVisible: Boolean
 		inline get() = (subtitlesTimer != null);
@@ -460,21 +460,45 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		}
 
 		val currentTitleType = TitleInfoType.byIndex(currentTitleInfo);
-		TitleBar.stats =
-			if(currentTitleType == TitleInfoType.OPENED)
-				"Opened chests: ${player.statistics.openedContainerCount}"
-			else if(currentTitleType == TitleInfoType.KILLED)
-				"Killed zombies: ${player.statistics.killedZombieCount}"
-			else if(currentTitleType == TitleInfoType.FIRED)
-				"Fired: ${player.statistics.fireCount}"
-			else if(currentTitleType == TitleInfoType.SURVIVED)
-				"Survived duration: ${parseSeconds(player.statistics.survivedDuration, "m", "s")}"
-			else if(currentTitleType == TitleInfoType.DAMAGE)
-				"Total damage: ${player.statistics.totalDamage}"
-			else if(currentTitleType == TitleInfoType.ZOMBIES)
-				"Current zombies: ${world.entities.countOf<Zombie>()}"
-			else
-				null;
+		if(currentTitleType == TitleInfoType.OPENED) {
+			val string = Pools.string.obtain();
+			string.append("Opened chests: ");
+			string.append(player.statistics.openedContainerCount);
+			TitleBar.stats = string;
+			Pools.string.free(string);
+		} else if(currentTitleType == TitleInfoType.KILLED) {
+			val string = Pools.string.obtain();
+			string.append("Killed zombies: ");
+			string.append(player.statistics.killedZombieCount);
+			TitleBar.stats = string;
+			Pools.string.free(string);
+		} else if(currentTitleType == TitleInfoType.FIRED) {
+			val string = Pools.string.obtain();
+			string.append("Fired: ");
+			string.append(player.statistics.fireCount);
+			TitleBar.stats = string;
+			Pools.string.free(string);
+		} else if(currentTitleType == TitleInfoType.SURVIVED) {
+			val string = Pools.string.obtain();
+			string.append("Survived duration: ");
+			parseSeconds(player.statistics.survivedDuration, "m", "s", output = string, append = true);
+			TitleBar.stats = string;
+			Pools.string.free(string);
+		} else if(currentTitleType == TitleInfoType.DAMAGE) {
+			val string = Pools.string.obtain();
+			string.append("Total damage: ");
+			string.append(player.statistics.totalDamage);
+			TitleBar.stats = string;
+			Pools.string.free(string);
+		} else if(currentTitleType == TitleInfoType.ZOMBIES) {
+			val string = Pools.string.obtain();
+			string.append("Current zombies: ");
+			string.append(world.entities.countOf<Zombie>());
+			TitleBar.stats = string;
+			Pools.string.free(string);
+		} else {
+			TitleBar.stats = null;
+		}
 	}
 
 	/**
@@ -686,48 +710,29 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		// 통계
 		val player = game.player;
 		if(player != null) {
+			val string = Pools.string.obtain();
+
+			string.append("Opened containers: ");
+			string.append(player.statistics.openedContainerCount);
+			string.append("\nKilled zombies: ");
+			string.append(player.statistics.killedZombieCount);
+			string.append("\nFired: ");
+			string.append(player.statistics.fireCount);
+			string.append("\nSurvived duration: ");
+			parseSeconds(player.statistics.survivedDuration, "m", "s", output = string, append = true);
+			string.append("\nTotal damage: ");
+			string.append(player.statistics.totalDamage);
+			string.append("\nFinal score: ");
+			string.append(player.scoreManager.score);
 			drawText(
-				text = "Opened containers: ${player.statistics.openedContainerCount}",
+				text = string,
 				x = Window.width * 0.5f - 70f,
 				y = Window.height * 0.5f - 20f + topOffset,
 				color = Color.LIGHT_GRAY,
 				scale = 1.0f
 			);
-			drawText(
-				text = "Killed zombies: ${player.statistics.killedZombieCount}",
-				x = Window.width * 0.5f - 70f,
-				y = Window.height * 0.5f - 35f + topOffset,
-				color = Color.LIGHT_GRAY,
-				scale = 1.0f
-			);
-			drawText(
-				text = "Fired: ${player.statistics.fireCount}",
-				x = Window.width * 0.5f - 70f,
-				y = Window.height * 0.5f - 50f + topOffset,
-				color = Color.LIGHT_GRAY,
-				scale = 1.0f
-			);
-			drawText(
-				text = "Survived duration: ${parseSeconds(player.statistics.survivedDuration, "m", "s")}",
-				x = Window.width * 0.5f - 70f,
-				y = Window.height * 0.5f - 65f + topOffset,
-				color = Color.LIGHT_GRAY,
-				scale = 1.0f
-			);
-			drawText(
-				text = "Total damage: ${player.statistics.totalDamage}",
-				x = Window.width * 0.5f - 70f,
-				y = Window.height * 0.5f - 80f + topOffset,
-				color = Color.LIGHT_GRAY,
-				scale = 1.0f
-			);
-			drawText(
-				text = "Final score: ${player.scoreManager.score}",
-				x = Window.width * 0.5f - 70f,
-				y = Window.height * 0.5f - 95f + topOffset,
-				color = Color.LIGHT_GRAY,
-				scale = 1.0f
-			);
+
+			Pools.string.free(string);
 		}
 	}
 
@@ -767,7 +772,7 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		drawHud();
 	}
 
-	override fun drawSubtitles(message: String, duration: Float, color: Color) {
+	override fun drawSubtitles(message: CharSequence, duration: Float, color: Color) {
 		subtitlesTimer?.let {
 			timers.unregister(it);
 			subtitlesTimer = null;
@@ -795,23 +800,36 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		if(!isProjecting) return;
 		val player = game.player;
 		if(player != null) {
+			val string = Pools.string.obtain();
+
 			// 1) UI 텍스트 (화면 고정) — 좌측 상단 HP 표시.
 			//    카메라가 움직여도 항상 이 위치에 있다.
+			string.append(player.name);
+			string.append("  [ ");
+			string.append(player.health);
+			string.append(" ]");
 			drawText(
-				text = "${player.name}  [ ${player.health} ]",
+				text = string,
 				x = 10f,
 				y = Window.height - 8f,   // 화면 y 축은 위로 증가 → 맨 위가 screenHeight
 				color = playerNameColor,
 				scale = 1.0f
 			);
+			string.clear();
 
 			// 현재 플레이어가 들고 있는 아이템
 			player.selectedItem?.let {
 				val rarity = it.rarity;
 				val leftMargin = if(previousItemButton.isVisible) 72f else 0f;
 				batch.draw(it.texture, leftMargin + 8f, 4f, Item.sideLength, Item.sideLength);
+				string.append(it.name);
+				string.append(" [");
+				string.append(player.selectedItemIndex + 1);
+				string.append('/');
+				string.append(player.inventory.size);
+				string.append(']');
 				drawText(
-					text = "${it.name} [${player.selectedItemIndex + 1}/${player.inventory.size}]",
+					text = string,
 					x = leftMargin + 40f,
 					y = 22f,
 					color =
@@ -823,21 +841,29 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 							Color.WHITE,
 					scale = 1f
 				);
+				string.clear();
 			};
 
 			attackTarget?.let {
+				string.append(it.name);
+				string.append("  [ ");
+				string.append(it.health);
+				string.append(" ]");
 				drawText(
-					text = "${it.name}  [ ${it.health} ]",
+					text = string,
 					x = 211f,
 					y = Window.height - 8f,
 					color = if(player.isSameTeamWith(it)) friendNameColor else enemyNameColor,
 					scale = 1.0f
 				);
+				string.clear();
 			};
 
 			// 점수
+			string.append("Score: ");
+			string.append(player.scoreManager.score);
 			drawText(
-				text = "Score: ${player.scoreManager.score}",
+				text = string,
 				x = Window.width - 130f,
 				y = Window.height - 10f,
 				color = scoreColor,
@@ -845,6 +871,9 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 				width = 120f,
 				align = Align.right
 			);
+			string.clear();
+
+			Pools.string.free(string);
 		}
 	}
 
