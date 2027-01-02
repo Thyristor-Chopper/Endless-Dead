@@ -460,45 +460,21 @@ class ZombieWorldProjector : WorldProjector(font = EndlessDead.instance.resource
 		}
 
 		val currentTitleType = TitleInfoType.byIndex(currentTitleInfo);
-		if(currentTitleType == TitleInfoType.OPENED) {
-			val string = Pools.string.obtain();
-			string.append("Opened chests: ");
-			string.append(player.statistics.openedContainerCount);
-			TitleBar.stats = string;
-			Pools.string.free(string);
-		} else if(currentTitleType == TitleInfoType.KILLED) {
-			val string = Pools.string.obtain();
-			string.append("Killed zombies: ");
-			string.append(player.statistics.killedZombieCount);
-			TitleBar.stats = string;
-			Pools.string.free(string);
-		} else if(currentTitleType == TitleInfoType.FIRED) {
-			val string = Pools.string.obtain();
-			string.append("Fired: ");
-			string.append(player.statistics.fireCount);
-			TitleBar.stats = string;
-			Pools.string.free(string);
-		} else if(currentTitleType == TitleInfoType.SURVIVED) {
-			val string = Pools.string.obtain();
-			string.append("Survived duration: ");
-			parseSeconds(player.statistics.survivedDuration, "m", "s", output = string, append = true);
-			TitleBar.stats = string;
-			Pools.string.free(string);
-		} else if(currentTitleType == TitleInfoType.DAMAGE) {
-			val string = Pools.string.obtain();
-			string.append("Total damage: ");
-			string.append(player.statistics.totalDamage);
-			TitleBar.stats = string;
-			Pools.string.free(string);
-		} else if(currentTitleType == TitleInfoType.ZOMBIES) {
-			val string = Pools.string.obtain();
-			string.append("Current zombies: ");
-			string.append(world.entities.countOf<Zombie>());
-			TitleBar.stats = string;
-			Pools.string.free(string);
-		} else {
-			TitleBar.stats = null;
-		}
+		TitleBar.stats =
+			if(currentTitleType == TitleInfoType.OPENED)
+				"Opened chests: ${player.statistics.openedContainerCount}"
+			else if(currentTitleType == TitleInfoType.KILLED)
+				"Killed zombies: ${player.statistics.killedZombieCount}"
+			else if(currentTitleType == TitleInfoType.FIRED)
+				"Fired: ${player.statistics.fireCount}"
+			else if(currentTitleType == TitleInfoType.SURVIVED)
+				"Survived duration: ${parseSeconds(player.statistics.survivedDuration, "m", "s")}"
+			else if(currentTitleType == TitleInfoType.DAMAGE)
+				"Total damage: ${player.statistics.totalDamage}"
+			else if(currentTitleType == TitleInfoType.ZOMBIES)
+				"Current zombies: ${world.entities.countOf<Zombie>()}"
+			else
+				null;
 	}
 
 	/**
