@@ -47,7 +47,7 @@ Windows는 `run.bat` 실행
 
 JDK 1.8 이상이 설치된 환경에서 `build.bat`를 실행하거나
 ```bash
-./gradlew :desktop:shadowJar
+./gradlew :desktop:proguard
 ```
 로 shadowed JAR를 빌드하고 자바가 설치된 환경에서 `java -jar endless-dead.jar` 하면 된다.
 
