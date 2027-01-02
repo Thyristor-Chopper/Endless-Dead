@@ -1,4 +1,4 @@
-package io.potatogun.endlessdead.item
+package io.potatogun.endlessdead.item;
 
 import com.badlogic.gdx.graphics.Color;
 
